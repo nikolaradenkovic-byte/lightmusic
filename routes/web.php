@@ -1,19 +1,27 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Models\Song;
 
 Route::get('/', function () {
-    $ideas = session()->get('ideas', []);
+    $songs = Song::query()
+    ->when(request('state'), function($query, $state) {
+        $query->where('state', $state);
+    })
+    ->get();
 
     return view('ideas', [
-        'ideas' => $ideas,
+        'ideas' => $songs,
     ]);
 });
 
 Route::post('/ideas', function () {
-    $idea = request('idea');
+    $song = request('idea');
 
-    session()->push('ideas', $idea);
+    Song::create([
+        'description' => $song,
+        'state' => 'pending',
+    ]);
 
     return redirect('/');
 });
