@@ -4,7 +4,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     /**
      * Run the migrations.
      */
@@ -16,6 +17,7 @@ return new class extends Migration {
             $table->foreignUuid('genre_id')->constrained();
             $table->foreignUuid('album_id')->nullable()->constrained();
             $table->string('title');
+            $table->integer('views');
             $table->boolean('active')->default(true);
             $table->binary('audio');
             $table->binary('icon')->nullable();
