@@ -17,7 +17,8 @@ return new class extends Migration
             $table->foreignUuid('genre_id')->constrained();
             $table->foreignUuid('album_id')->nullable()->constrained();
             $table->string('title');
-            $table->integer('views');
+            $table->integer('view_count');
+            $table->integer('like_count');
             $table->boolean('active')->default(true);
             $table->binary('audio');
             $table->binary('icon')->nullable();
