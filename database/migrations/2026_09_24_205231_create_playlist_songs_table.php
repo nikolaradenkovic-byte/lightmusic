@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('playlistsongs', function (Blueprint $table) {
+        Schema::create('playlist_songs', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('playlist_id')->constrained();
             $table->foreignUuid('song_id')->constrained();
@@ -24,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('playlistsongs');
+        Schema::dropIfExists('playlist_songs');
     }
 };
