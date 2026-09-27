@@ -15,6 +15,8 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->foreignUuid('playlist_id')->constrained();
             $table->foreignUuid('song_id')->constrained();
+            $table->unique(['playlist_id', 'song_id']);
+            $table->integer('position');
             $table->timestamps();
         });
     }

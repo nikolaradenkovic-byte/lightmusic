@@ -13,10 +13,11 @@ return new class extends Migration
     {
         Schema::create('albums', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('user_id')->constrained();
-            $table->string('name');
+            $table->string('name')->index();
+            $table->boolean('isActive')->default(true);
             $table->binary("icon")->nullable();
             $table->timestamps();
+            $table->index(['isActive', 'created_at']);
         });
     }
 

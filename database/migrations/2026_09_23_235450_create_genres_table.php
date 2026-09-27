@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('genres', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->string('genreName')->unique();
+            $table->string('name')->unique();
             $table->string('description')->nullable();
         });
     }

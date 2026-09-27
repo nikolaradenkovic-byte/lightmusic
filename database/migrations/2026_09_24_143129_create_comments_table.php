@@ -13,9 +13,12 @@ return new class extends Migration
     {
         Schema::create('comments', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->string('comment');
+            $table->text('comment');
+            $table->binary('image')->nullable();
+            $table->foreignUuid('user_id')->constrained();
             $table->foreignUuid('song_id')->constrained();
             $table->timestamps();
+            $table->index(['song_id', 'created_at']);
         });
     }
 

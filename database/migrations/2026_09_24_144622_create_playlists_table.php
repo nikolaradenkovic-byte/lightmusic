@@ -13,11 +13,12 @@ return new class extends Migration
     {
         Schema::create('playlists', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('user_id')->constrained();
-            $table->string('name');
-            $table->boolean('private')->default(false);
+            $table->string('name')->index();
+            $table->boolean('isPublic')->default(false);
             $table->binary('icon')->nullable();
+            $table->boolean('isActive')->default(true);
             $table->timestamps();
+            $table->index(['isActive', 'isPublic', 'created_at']);
         });
     }
 

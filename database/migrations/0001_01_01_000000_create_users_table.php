@@ -13,15 +13,18 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->string('username');
+            $table->string('username')->unique();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->binary('icon')->nullable();
-            $table->string('biography')->nullable();
-            $table->boolean('artist')->default(false);
+            $table->text('biography')->nullable();
+            $table->boolean('isArtist')->default(false);
+            $table->boolean('isAdmin')->default(false);
+            $table->boolean('isActive')->default(true);
             $table->rememberToken();
             $table->timestamps();
+            $table->index(['isActive', 'isArtist']);
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

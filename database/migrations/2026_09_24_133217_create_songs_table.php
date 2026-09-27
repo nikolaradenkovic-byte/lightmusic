@@ -13,16 +13,18 @@ return new class extends Migration
     {
         Schema::create('songs', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('user_id')->constrained();
-            $table->foreignUuid('genre_id')->constrained();
-            $table->foreignUuid('album_id')->nullable()->constrained();
-            $table->string('title');
-            $table->integer('view_count');
-            $table->integer('like_count');
-            $table->boolean('active')->default(true);
+            $table->string('title')->index();
+            $table->integer('view_count')->default(0);
+            $table->integer('like_count')->default(0);
+            $table->text('lyrics')->nullable();
+            $table->unsignedInteger('duration');
+            $table->boolean('isActive')->default(true);
             $table->binary('audio');
             $table->binary('icon')->nullable();
             $table->timestamps();
+            $table->index(['isActive', 'view_count']);
+            $table->index(['isActive', 'like_count']);
+            $table->index(['isActive', 'created_at']);
         });
     }
 
