@@ -19,12 +19,12 @@ return new class extends Migration
             $table->string('password');
             $table->binary('icon')->nullable();
             $table->text('biography')->nullable();
-            $table->boolean('isArtist')->default(false);
-            $table->boolean('isAdmin')->default(false);
-            $table->boolean('isActive')->default(true);
+            $table->boolean('is_artist')->default(false);
+            $table->boolean('is_admin')->default(false);
+            $table->boolean('is_active')->default(true);
             $table->rememberToken();
             $table->timestamps();
-            $table->index(['isActive', 'isArtist']);
+            $table->index(['is_active', 'is_artist']);
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

@@ -18,13 +18,13 @@ return new class extends Migration
             $table->integer('like_count')->default(0);
             $table->text('lyrics')->nullable();
             $table->unsignedInteger('duration');
-            $table->boolean('isActive')->default(true);
+            $table->boolean('is_active')->default(true);
             $table->binary('audio');
             $table->binary('icon')->nullable();
             $table->timestamps();
-            $table->index(['isActive', 'view_count']);
-            $table->index(['isActive', 'like_count']);
-            $table->index(['isActive', 'created_at']);
+            $table->index(['is_active', 'view_count']);
+            $table->index(['is_active', 'like_count']);
+            $table->index(['is_active', 'created_at']);
         });
     }
 

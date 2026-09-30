@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignUuid('user_id')->constrained();
             $table->foreignUuid('song_id')->constrained();
             $table->timestamps();
+            $table->index('created_at');
         });
     }
 

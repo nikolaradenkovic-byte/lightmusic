@@ -28,4 +28,28 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function comments() {
+        return $this->hasMany(Comment::class);
+    }
+
+    public function songs() {
+        return $this->belongsToMany(Song::class);
+    }
+
+    public function history() {
+        return $this->belongsToMany(Song::class, 'histories');
+    }
+
+    public function favorites() {
+        return $this->belongsToMany(Song::class, 'favorites');
+    }
+
+    public function playlists() {
+        return $this->belongsToMany(Playlist::class);
+    }
+
+    public function albums() {
+        return $this->belongsToMany(Album::class);
+    }
 }

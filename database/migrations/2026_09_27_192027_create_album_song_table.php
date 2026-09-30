@@ -11,11 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('album_users', function (Blueprint $table) {
+        Schema::create('album_song', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('user_id')->constrained();
             $table->foreignUuid('album_id')->constrained();
-            $table->unique(['album_id', 'user_id']);
+            $table->foreignUuid('song_id')->constrained();
+            $table->unique(['album_id', 'song_id']);
+            $table->integer('position');
             $table->timestamps();
         });
     }
@@ -25,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('album_users');
+        Schema::dropIfExists('album_song');
     }
 };
