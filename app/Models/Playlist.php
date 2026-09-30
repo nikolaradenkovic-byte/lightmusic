@@ -11,10 +11,18 @@ class Playlist extends Model
 
     protected $guarded = [];
 
+    protected function casts(): array {
+        return [
+            'is_public' => 'boolean',
+            'is_active' => 'boolean',
+        ];
+    }
+
     public function users() {
         return $this->belongsToMany(User::class)
             ->withTimestamps();
     }
+
     public function songs() {
         return $this->belongsToMany(Song::class)
             ->withPivot('position')

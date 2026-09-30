@@ -16,16 +16,14 @@ class User extends Authenticatable
 
     protected $guarded = [];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_artist' => 'boolean',
+            'is_admin' => 'boolean',
+            'is_active' => 'boolean',
         ];
     }
 
@@ -34,22 +32,27 @@ class User extends Authenticatable
     }
 
     public function songs() {
-        return $this->belongsToMany(Song::class);
+        return $this->belongsToMany(Song::class)
+            ->withTimestamps();
     }
 
     public function history() {
-        return $this->belongsToMany(Song::class, 'histories');
+        return $this->belongsToMany(Song::class, 'histories')
+            ->withTimestamps();
     }
 
     public function favorites() {
-        return $this->belongsToMany(Song::class, 'favorites');
+        return $this->belongsToMany(Song::class, 'favorites')
+            ->withTimestamps();
     }
 
     public function playlists() {
-        return $this->belongsToMany(Playlist::class);
+        return $this->belongsToMany(Playlist::class)
+            ->withTimestamps();
     }
 
     public function albums() {
-        return $this->belongsToMany(Album::class);
+        return $this->belongsToMany(Album::class)
+            ->withTimestamps();
     }
 }

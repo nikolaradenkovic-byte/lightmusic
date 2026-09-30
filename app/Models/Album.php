@@ -11,15 +11,22 @@ class Album extends Model
 
     protected $guarded = [];
 
+    protected function casts(): array {
+        return [
+            'is_public' => 'boolean',
+            'is_active' => 'boolean',
+        ];
+    }
+
     public function users() {
         return $this->belongsToMany(User::class)
-        ->withTimestamps();
+            ->withTimestamps();
     }
 
     public function songs() {
         return $this->belongsToMany(Song::class)
-        ->withPivot('position')
-        ->orderByPivot('position', 'asc')
-        ->withTimestamps();
+            ->withPivot('position')
+            ->orderByPivot('position', 'asc')
+            ->withTimestamps();
     }
 }

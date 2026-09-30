@@ -14,10 +14,11 @@ return new class extends Migration
         Schema::create('albums', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->string('name')->index();
+            $table->boolean('is_public')->default(false);
             $table->boolean('is_active')->default(true);
-            $table->binary("icon")->nullable();
+            $table->binary('icon')->nullable();
             $table->timestamps();
-            $table->index(['is_active', 'created_at']);
+            $table->index(['is_active', 'is_public', 'created_at']);
         });
     }
 

@@ -15,8 +15,8 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->string('name')->index();
             $table->boolean('is_public')->default(false);
-            $table->binary('icon')->nullable();
             $table->boolean('is_active')->default(true);
+            $table->binary('icon')->nullable();
             $table->timestamps();
             $table->index(['is_active', 'is_public', 'created_at']);
         });
