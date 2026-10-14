@@ -20,7 +20,9 @@ return new class extends Migration
             $table->unsignedInteger('duration');
             $table->boolean('is_active')->default(true);
             $table->binary('audio');
+            $table->string('audio_mime_type', 100);
             $table->binary('icon')->nullable();
+            $table->string('icon_mime_type', 100)->nullable();
             $table->timestamps();
             $table->index(['is_active', 'view_count']);
             $table->index(['is_active', 'like_count']);
