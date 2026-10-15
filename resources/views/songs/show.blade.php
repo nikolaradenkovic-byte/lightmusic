@@ -8,7 +8,7 @@
                         alt="{{ $song->title }}"
                         class="h-10 w-10 rounded-md object-cover">
                     <div>
-                        <a href="/songs/{{ $song->id }}/"><p class="font-medium text-white">{{ $song->title }}</p></a>
+                        <p class="font-medium text-white">{{ $song->title }}</p>
                         <p class="text-xs text-gray-400">{{ floor($song->duration / 60) }}:{{ sprintf('%02d', $song->duration % 60) }}</p>
                     </div>
                 </div>
