@@ -33,6 +33,15 @@ class SongController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'title' => ['required', 'min:5', 'max:255'],
+            'audio' => ['required', 'file', 'mimes:mp3,wav,ogg,flac'],
+            'icon' => ['required', 'file', 'mimes:webp'],
+            'duration' => ['required', 'integer', 'min:5'],
+        ]);
+
+        // valid ->
+
         $audio = request()->file('audio');
         $icon = request()->file('icon');
         Song::create([
@@ -43,7 +52,6 @@ class SongController extends Controller
             'icon_mime_type' => $icon->getMimeType(),
             'duration' => request('duration'),
         ]);
-
         return redirect('/songs');
     }
 
