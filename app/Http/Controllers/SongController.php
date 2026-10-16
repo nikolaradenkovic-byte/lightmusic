@@ -35,7 +35,7 @@ class SongController extends Controller
     {
         $request->validate([
             'title' => ['required', 'min:5', 'max:255'],
-            'audio' => ['required', 'file', 'mimes:mp3,wav,ogg,flac'],
+            'audio' => ['required', 'file', 'mimes:mp3'],
             'icon' => ['required', 'file', 'mimes:webp'],
             'duration' => ['required', 'integer', 'min:5'],
         ]);
@@ -80,6 +80,11 @@ class SongController extends Controller
      */
     public function update(Request $request, Song $song)
     {
+        $request->validate([
+            'title' => ['required', 'min:5', 'max:255'],
+            'icon' => ['nullable', 'file', 'mimes:webp'],
+        ]);
+
         $icon = request()->file('icon');
         $data = [
             'title' => request('title'),

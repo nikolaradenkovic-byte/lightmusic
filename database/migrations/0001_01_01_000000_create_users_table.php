@@ -18,6 +18,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->binary('icon')->nullable();
+            $table->string('icon_mime_type', 100)->nullable();
             $table->text('biography')->nullable();
             $table->boolean('is_artist')->default(false);
             $table->boolean('is_admin')->default(false);

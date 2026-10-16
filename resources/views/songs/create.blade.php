@@ -10,11 +10,11 @@
         </div>
 
         <label for="audio" class="block text-xs font-medium text-gray-300 mb-1">Upload Song</label>
-        <input type="file" name="audio" id="audio" accept="audio/*" class="mt-2 block text-sm text-gray-400 file:mr-4 file:rounded-md file:border-0 file:bg-indigo-950 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-indigo-900">
+        <input type="file" name="audio" id="audio" accept="audio/mpeg" class="mt-2 block text-sm text-gray-400 file:mr-4 file:rounded-md file:border-0 file:bg-indigo-950 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-indigo-900">
         <x-forms.error name="audio" />
 
         <label for="icon" class="block text-xs font-medium text-gray-300 mb-1">Upload Icon</label>
-        <input type="file" name="icon" id="icon" accept="image/*" class="mt-2 block text-sm text-gray-400 file:mr-4 file:rounded-md file:border-0 file:bg-indigo-950 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-indigo-900">
+        <input type="file" name="icon" id="icon" accept="image/webp" class="mt-2 block text-sm text-gray-400 file:mr-4 file:rounded-md file:border-0 file:bg-indigo-950 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-indigo-900">
         <x-forms.error name="icon" />
 
         <input type="number" name="duration" id="duration" value=0 hidden>

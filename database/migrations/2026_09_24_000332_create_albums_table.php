@@ -17,6 +17,7 @@ return new class extends Migration
             $table->boolean('is_public')->default(false);
             $table->boolean('is_active')->default(true);
             $table->binary('icon')->nullable();
+            $table->string('icon_mime_type', 100)->nullable();
             $table->timestamps();
             $table->index(['is_active', 'is_public', 'created_at']);
         });

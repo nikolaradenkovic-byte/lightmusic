@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('comments', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->text('comment');
-            $table->binary('image')->nullable();
+            $table->binary('attachment')->nullable();
+            $table->string('attachment_mime_type', 100)->nullable();
             $table->foreignUuid('user_id')->constrained();
             $table->foreignUuid('song_id')->constrained();
             $table->timestamps();
