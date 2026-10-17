@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreSongRequest;
+use App\Http\Requests\UpdateSongRequest;
 use App\Models\Song;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class SongController extends Controller
@@ -31,17 +32,8 @@ class SongController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreSongRequest $request)
     {
-        $request->validate([
-            'title' => ['required', 'min:5', 'max:255'],
-            'audio' => ['required', 'file', 'mimes:mp3'],
-            'icon' => ['required', 'file', 'mimes:webp'],
-            'duration' => ['required', 'integer', 'min:5'],
-        ]);
-
-        // valid ->
-
         $audio = request()->file('audio');
         $icon = request()->file('icon');
         Song::create([
@@ -78,13 +70,8 @@ class SongController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Song $song)
+    public function update(UpdateSongRequest $request, Song $song)
     {
-        $request->validate([
-            'title' => ['required', 'min:5', 'max:255'],
-            'icon' => ['nullable', 'file', 'mimes:webp'],
-        ]);
-
         $icon = request()->file('icon');
         $data = [
             'title' => request('title'),

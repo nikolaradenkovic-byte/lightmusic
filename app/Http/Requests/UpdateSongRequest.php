@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
+
+class UpdateSongRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'title' => ['required', 'min:5', 'max:255'],
+            'icon' => ['nullable', 'file', 'mimes:webp'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'title.required' => 'The :attribute field is required.',
+            'title.min' => ':Attribute must be longer than 5 characters.',
+            'title.max' => ':Attribute must be shorter than 256 characters.',
+            'icon.required' => 'The :attribute field is required.',
+            'icon.file' => ':Attribute must be a valid file.',
+            'icon.mimes' => ':Attribute must be a .webp file.',
+        ];
+    }
+}
