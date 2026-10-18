@@ -1,41 +1,19 @@
 @props([
     'title' => 'Light Music'
 ])
-
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="coffee">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title }}</title>
-    <style>
-        nav>a {
-            color: blue;
-        }
-
-        .max-w-400 {
-            max-width: 400px;
-            margin: auto;
-        }
-
-        .card {
-            background-color: #e3e3e3;
-            padding: 1rem;
-            text-align: center;
-        }
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
 </head>
-
-<body class="bg-gray-700 p-6 max-w-l mx-auto text-white">
-    <nav>
-        <a href="/">Home</a>
-        <a href="/about">About Us</a>
-        <a href="/contact">Contact Us</a>
-    </nav>
-
-    <main>
+<body class="">
+    <x-nav/>
+    <main class="max-w-3xl mx-auto mt-6">
         {{ $slot }}
     </main>
 </body>
