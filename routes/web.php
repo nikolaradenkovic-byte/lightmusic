@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Auth\SessionsController;
 use App\Http\Controllers\SongController;
 use Illuminate\Support\Facades\Route;
 
@@ -12,6 +14,13 @@ Route::patch('/songs/{song}', [SongController::class, 'update']);
 Route::delete('/songs/{song}', [SongController::class, 'destroy']);
 Route::get('/songs/{song}/stream', [SongController::class, 'stream']);
 Route::get('/songs/{song}/icon', [SongController::class, 'icon']);
+
+Route::get('/register', [RegisteredUserController::class, 'create']);
+Route::post('/register', [RegisteredUserController::class, 'store']);
+
+Route::get('/login', [SessionsController::class, 'create']);
+Route::post('/login', [SessionsController::class, 'store']);
+Route::delete('/logout', [SessionsController::class, 'destroy']);
 
 // redirect
 Route::get('/', function () {
