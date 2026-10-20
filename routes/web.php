@@ -5,24 +5,28 @@ use App\Http\Controllers\Auth\SessionsController;
 use App\Http\Controllers\SongController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/songs', [SongController::class, 'index']);
-Route::get('/songs/create', [SongController::class, 'create']);
-Route::post('/songs', [SongController::class, 'store']);
-Route::get('/songs/{song}', [SongController::class, 'show']);
-Route::get('/songs/{song}/edit', [SongController::class, 'edit']);
-Route::patch('/songs/{song}', [SongController::class, 'update']);
-Route::delete('/songs/{song}', [SongController::class, 'destroy']);
-Route::get('/songs/{song}/stream', [SongController::class, 'stream']);
-Route::get('/songs/{song}/icon', [SongController::class, 'icon']);
-
-Route::get('/register', [RegisteredUserController::class, 'create']);
-Route::post('/register', [RegisteredUserController::class, 'store']);
-
-Route::get('/login', [SessionsController::class, 'create']);
-Route::post('/login', [SessionsController::class, 'store']);
-Route::delete('/logout', [SessionsController::class, 'destroy']);
-
-// redirect
 Route::get('/', function () {
-    return redirect('/songs');
+    return 'Placeholder for home page';
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/songs', [SongController::class, 'index']);
+    Route::get('/songs/create', [SongController::class, 'create']);
+    Route::post('/songs', [SongController::class, 'store']);
+    Route::get('/songs/{song}', [SongController::class, 'show']);
+    Route::get('/songs/{song}/edit', [SongController::class, 'edit']);
+    Route::patch('/songs/{song}', [SongController::class, 'update']);
+    Route::delete('/songs/{song}', [SongController::class, 'destroy']);
+    Route::get('/songs/{song}/stream', [SongController::class, 'stream']);
+    Route::get('/songs/{song}/icon', [SongController::class, 'icon']);
+
+    Route::delete('/logout', [SessionsController::class, 'destroy']);
+});
+
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [RegisteredUserController::class, 'create']);
+    Route::post('/register', [RegisteredUserController::class, 'store']);
+
+    Route::get('/login', [SessionsController::class, 'create'])->name('login');
+    Route::post('/login', [SessionsController::class, 'store']);
 });

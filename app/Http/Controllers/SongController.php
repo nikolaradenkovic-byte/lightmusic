@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreSongRequest;
 use App\Http\Requests\UpdateSongRequest;
 use App\Models\Song;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class SongController extends Controller
 {
@@ -14,7 +16,7 @@ class SongController extends Controller
      */
     public function index()
     {
-        $songs = Song::select(['id', 'title', 'duration'])->get();
+        $songs = Auth::user()->songs;
 
         return view('songs.index', [
             'songs' => $songs,
@@ -36,7 +38,8 @@ class SongController extends Controller
     {
         $audio = request()->file('audio');
         $icon = request()->file('icon');
-        Song::create([
+
+        $song = Song::create([
             'title' => request('title'),
             'audio' => DB::raw('0x'.bin2hex(file_get_contents($audio->getRealPath()))),
             'audio_mime_type' => $audio->getMimeType(),
@@ -44,6 +47,9 @@ class SongController extends Controller
             'icon_mime_type' => $icon->getMimeType(),
             'duration' => request('duration'),
         ]);
+
+        $song->users()->attach(Auth::id());
+
         return redirect('/songs');
     }
 

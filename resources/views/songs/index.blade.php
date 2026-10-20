@@ -1,6 +1,6 @@
 <x-layout title="Home">
     @if($songs->count())
-        <div class="mt-8 mb-8">
+        <div class="mt-6">
             <h2 class="text-lg font-bold">Your Songs</h2>
             <ul class="mt-6 space-y-3 grid grid-cols-2 gap-x-6 gap-y-4">
                 @foreach($songs as $song)
@@ -9,6 +9,7 @@
             </ul>
         </div>
     @else
-        <p>No Songs Yet. <a href="/songs/create" class="underline">Create a new one.</a></p>
+        <p>No Songs Yet. </p>
     @endif
+    <p class="mt-6 mb-5"><a href="/songs/create" class="underline">Create a new one.</a></p>
 </x-layout>

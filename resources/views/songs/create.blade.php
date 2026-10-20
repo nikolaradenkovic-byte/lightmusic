@@ -1,30 +1,26 @@
 <x-layout title="Home">
-    <form method="POST" enctype="multipart/form-data" action="/songs" class="space-y-4">
+    <form method="POST" enctype="multipart/form-data" action="/songs">
         @csrf
-        <div class="col-span-full">
-            <label for="title" class="block text-sm/6 font-medium">Create New Song</label>
-            <div class="mt-2">
-                <input type="text" id="title" name="title" class="input w-full @error('title') input-error @enderror" placeholder="Title" />
-                <x-forms.error name="title" />
-            </div>
-        </div>
+        <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 mx-auto">
+            <legend class="fieldset-legend">New Song</legend>
 
-        <label for="audio" class="block text-xs font-medium mb-1">Upload Song</label>
-        <input type="file" name="audio" id="audio" accept="audio/mpeg" class="file-input @error('audio') file-input-error @enderror">
-        <x-forms.error name="audio" />
+            <label class="label" for="title">Title</label>
+            <input class="input" name="title" placeholder="Title" id="title" @error('title') file-input-error @enderror required />
+            <x-forms.error name="title" />
 
-        <label for="icon" class="block text-xs font-medium mb-1">Upload Icon</label>
-        <input type="file" name="icon" id="icon" accept="image/webp" class="file-input @error('icon') file-input-error @enderror">
-        <x-forms.error name="icon" />
+            <label class="label" for="audio">Upload Song</label>
+            <input type="file" name="audio" id="audio" accept="audio/mpeg" class="file-input @error('audio') file-input-error @enderror">
+            <x-forms.error name="audio" />
 
-        <input type="number" name="duration" id="duration" value=0 hidden>
-        <x-forms.error name="duration" />
+            <label for="icon" class="label">Upload Icon</label>
+            <input type="file" name="icon" id="icon" accept="image/webp" class="file-input @error('icon') file-input-error @enderror">
+            <x-forms.error name="icon" />
 
-        <p>Have a song that you want to save?</p>
+            <input type="number" name="duration" id="duration" value=0 hidden>
+            <x-forms.error name="duration" />
 
-        <div class="mt-6 flex items-center gap-x-6">
-            <button type="submit" class="btn btn-soft button-success">Save</button>
-        </div>
+            <button class="btn btn-neutral mt-4">Create</button>
+        </fieldset>
     </form>
     <script>
         document.getElementById("audio").addEventListener("change", function(e) {

@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('album_song', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->uuid('id')->primary()->default(DB::raw('NEWID()'));
             $table->foreignUuid('album_id')->constrained();
             $table->foreignUuid('song_id')->constrained();
             $table->unique(['album_id', 'song_id']);
