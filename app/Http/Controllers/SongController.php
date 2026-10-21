@@ -106,7 +106,7 @@ class SongController extends Controller
     {
         Gate::authorize('update', $song);
 
-        $song->delete();
+        $song->update(['is_active' => false]);
 
         return redirect('/songs');
     }
