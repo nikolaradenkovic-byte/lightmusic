@@ -15,10 +15,6 @@
         <a href="/songs/{{ $id }}" class="card-title">{{ $title }}</a>
         <p>{{ floor($duration / 60) }}:{{ sprintf('%02d', $duration % 60) }}</p>
         <div class="card-actions">
-            {{-- <audio controls class="h-8 max-w-xs rounded-md">
-                <source src="/songs/{{ $id }}/stream" type="{{ $audio_mime_type }}">
-                    Your browser does not support the audio element.
-            </audio> --}}
             <button class="btn btn-soft btn-primary">Play</button>
         </div>
     </div>
