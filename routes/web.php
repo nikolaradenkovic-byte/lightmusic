@@ -13,6 +13,7 @@ Route::get('/', function () {
 Route::middleware('auth')->group(function () {
     Route::get('/songs', [SongController::class, 'index']);
     Route::get('/songs/create', [SongController::class, 'create']);
+    Route::get('/songs/inactive', [SongController::class, 'inactive']);
     Route::post('/songs', [SongController::class, 'store']);
     Route::get('/songs/{song}', [SongController::class, 'show']);
     Route::get('/songs/{song}/edit', [SongController::class, 'edit']);
@@ -20,6 +21,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/songs/{song}', [SongController::class, 'destroy']);
     Route::get('/songs/{song}/stream', [SongController::class, 'stream']);
     Route::get('/songs/{song}/icon', [SongController::class, 'icon']);
+    Route::patch('/songs/{song}/restore', [SongController::class, 'restore']);
 
     Route::delete('/logout', [SessionsController::class, 'destroy']);
 });

@@ -17,11 +17,19 @@
             </div>
 
             <button class="btn btn-neutral mt-4">Edit</button>
-            <button type="submit" form="delete-idea-form" class="btn btn-secondary mt-4">Delete</button>
+            @if ($song->is_active == true)
+                <button type="submit" form="delete-idea-form" class="btn btn-secondary mt-4">Delete</button>
+            @else
+                <button type="submit" form="restore-idea-form" class="btn btn-secondary mt-4">Restore</button>
+            @endif
         </fieldset>
     </form>
     <form id="delete-idea-form" method="POST" action="/songs/{{ $song->id }}">
         @csrf
         @method('DELETE')
+    </form>
+    <form id="restore-idea-form" method="POST" action="/songs/{{ $song->id }}/restore">
+        @csrf
+        @method('PATCH')
     </form>
 </x-layout>

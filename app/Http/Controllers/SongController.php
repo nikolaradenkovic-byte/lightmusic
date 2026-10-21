@@ -17,7 +17,7 @@ class SongController extends Controller
     public function index()
     {
         return view('songs.index', [
-            'songs' => Auth::user()->songs,
+            'songs' => Auth::user()->songs->where('is_active', true),
         ]);
     }
 
@@ -107,6 +107,26 @@ class SongController extends Controller
         Gate::authorize('update', $song);
 
         $song->update(['is_active' => false]);
+
+        return redirect('/songs');
+    }
+
+    public function inactive()
+    {
+        Gate::authorize('create', Song::class);
+
+        return view('songs.inactive', [
+            'songs' => Auth::user()->songs->where('is_active', false),
+        ]);
+    }
+
+    /**
+     *  Restore the specified resource from storage.
+     */
+    public function restore(Song $song) {
+        Gate::authorize('update', $song);
+
+        $song->update(['is_active' => true]);
 
         return redirect('/songs');
     }

@@ -10,6 +10,7 @@
         <li><a href="/songs">Home</a></li>
         @can('create', \App\Models\Song::class)
             <li><a href="/songs/create">New Song</a></li>
+            <li><a href="/songs/inactive">Restore Songs</a></li>
         @endcan
         @can('view-admin')
             <li><a href="/admin">Admin</a></li>
@@ -23,6 +24,7 @@
         <li><a href="/songs">Home</a></li>
         @can('create', \App\Models\Song::class)
             <li><a href="/songs/create">New Song</a></li>
+            <li><a href="/songs/inactive">Restore Songs</a></li>
         @endcan
         @can('view-admin')
             <li><a href="/admin">Admin</a></li>
