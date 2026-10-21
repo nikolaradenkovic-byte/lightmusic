@@ -17,7 +17,9 @@
             </div>
         </div>
             <div class="mt-6">
-                <a href="/songs/{{ $song->id }}/edit" class="btn btn-soft btn-accent">Edit</a>
+                @can('update', $song)
+                    <a href="/songs/{{ $song->id }}/edit" class="btn btn-soft btn-accent">Edit</a>
+                @endcan
                 <button class="btn btn-soft btn-primary">Play</button>
             </div>
     </div>

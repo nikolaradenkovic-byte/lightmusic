@@ -7,7 +7,7 @@ use App\Http\Requests\UpdateSongRequest;
 use App\Models\Song;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Gate;
 
 class SongController extends Controller
 {
@@ -16,10 +16,8 @@ class SongController extends Controller
      */
     public function index()
     {
-        $songs = Auth::user()->songs;
-
         return view('songs.index', [
-            'songs' => $songs,
+            'songs' => Auth::user()->songs,
         ]);
     }
 
@@ -28,6 +26,8 @@ class SongController extends Controller
      */
     public function create()
     {
+        Gate::authorize('create', Song::class);
+
         return view('songs.create');
     }
 
@@ -36,10 +36,12 @@ class SongController extends Controller
      */
     public function store(StoreSongRequest $request)
     {
+        Gate::authorize('create', Song::class);
+
         $audio = request()->file('audio');
         $icon = request()->file('icon');
 
-        $song = Song::create([
+        Auth::user()->songs()->create([
             'title' => request('title'),
             'audio' => DB::raw('0x'.bin2hex(file_get_contents($audio->getRealPath()))),
             'audio_mime_type' => $audio->getMimeType(),
@@ -47,8 +49,6 @@ class SongController extends Controller
             'icon_mime_type' => $icon->getMimeType(),
             'duration' => request('duration'),
         ]);
-
-        $song->users()->attach(Auth::id());
 
         return redirect('/songs');
     }
@@ -68,6 +68,8 @@ class SongController extends Controller
      */
     public function edit(Song $song)
     {
+        Gate::authorize('update', $song);
+
         return view('songs.edit', [
             'song' => $song,
         ]);
@@ -78,6 +80,8 @@ class SongController extends Controller
      */
     public function update(UpdateSongRequest $request, Song $song)
     {
+        Gate::authorize('update', $song);
+
         $icon = request()->file('icon');
         $data = [
             'title' => request('title'),
@@ -100,6 +104,8 @@ class SongController extends Controller
      */
     public function destroy(Song $song)
     {
+        Gate::authorize('update', $song);
+
         $song->delete();
 
         return redirect('/songs');

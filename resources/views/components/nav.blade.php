@@ -8,15 +8,25 @@
         tabindex="-1"
         class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
         <li><a href="/songs">Home</a></li>
-        <li><a href="/songs/create">New Song</a></li>
+        @can('create', \App\Models\Song::class)
+            <li><a href="/songs/create">New Song</a></li>
+        @endcan
+        @can('view-admin')
+            <li><a href="/admin">Admin</a></li>
+        @endcan
       </ul>
     </div>
     <a class="btn btn-ghost text-xl">Light Music</a>
   </div>
   <div class="navbar-center hidden lg:flex">
     <ul class="menu menu-horizontal px-1">
-      <li><a href="/songs">Home</a></li>
-      <li><a href="/songs/create">New Song</a></li>
+        <li><a href="/songs">Home</a></li>
+        @can('create', \App\Models\Song::class)
+            <li><a href="/songs/create">New Song</a></li>
+        @endcan
+        @can('view-admin')
+            <li><a href="/admin">Admin</a></li>
+        @endcan
     </ul>
   </div>
   <div class="navbar-end space-x-2">
