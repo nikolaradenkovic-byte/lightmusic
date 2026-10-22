@@ -24,7 +24,7 @@ class UpdateSongRequest extends FormRequest
     {
         return [
             'title' => ['required', 'min:5', 'max:255'],
-            'icon' => ['nullable', 'file', 'mimes:webp'],
+            'icon' => ['nullable', 'file', 'mimes:webp', 'max:1024'],
         ];
     }
 
@@ -37,6 +37,7 @@ class UpdateSongRequest extends FormRequest
             'icon.required' => 'The :attribute field is required.',
             'icon.file' => ':Attribute must be a valid file.',
             'icon.mimes' => ':Attribute must be a .webp file.',
+            'icon.max' => ':Attribute must be shorter than 1MB.',
         ];
     }
 }

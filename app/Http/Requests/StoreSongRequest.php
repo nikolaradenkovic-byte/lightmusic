@@ -24,8 +24,8 @@ class StoreSongRequest extends FormRequest
     {
         return [
             'title' => ['required', 'min:5', 'max:255'],
-            'audio' => ['required', 'file', 'mimes:mp3'],
-            'icon' => ['required', 'file', 'mimes:webp'],
+            'audio' => ['required', 'file', 'mimes:mp3', 'max:8192'],
+            'icon' => ['required', 'file', 'mimes:webp', 'max:1024'],
             'duration' => ['required', 'integer', 'min:5'],
         ];
     }
@@ -39,9 +39,11 @@ class StoreSongRequest extends FormRequest
             'audio.required' => 'The :attribute field is required.',
             'audio.file' => ':Attribute must be a valid file.',
             'audio.mimes' => ':Attribute must be an .mp3 file.',
+            'audio.max' => ':Attribute must be shorter than 8MB',
             'icon.required' => 'The :attribute field is required.',
             'icon.file' => ':Attribute must be a valid file.',
             'icon.mimes' => ':Attribute must be a .webp file.',
+            'icon.max' => ':Attribute must be shorter than 1MB.',
             'duration.required' => 'The :attribute field is required.',
             'duration.integer' => ':Attribute needs to be an integer.',
             'duration.min' => 'Song :attribute must be longer than 5 seconds.',
