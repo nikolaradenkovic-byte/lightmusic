@@ -18,6 +18,7 @@
 
             <input type="number" name="duration" id="duration" value=0 hidden>
             <x-forms.error name="duration" />
+            <x-forms.error name="files" />
 
             <button class="btn btn-neutral mt-4">Create</button>
         </fieldset>

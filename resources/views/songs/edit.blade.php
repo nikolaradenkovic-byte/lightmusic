@@ -15,6 +15,7 @@
                 <input type="file" name="icon" id="icon" accept="image/webp" class="file-input @error('icon') file-input-error @enderror">
                 <x-forms.error name="icon" />
             </div>
+            <x-forms.error name="files" />
 
             <button class="btn btn-neutral mt-4">Edit</button>
             @if ($song->is_active == true)
