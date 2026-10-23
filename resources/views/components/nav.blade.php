@@ -17,7 +17,7 @@
         @endcan
       </ul>
     </div>
-    <a class="btn btn-ghost text-xl">Light Music</a>
+    <a class="btn btn-primary btn-ghost text-xl">Light Music</a>
   </div>
   <div class="navbar-center hidden lg:flex">
     <ul class="menu menu-horizontal px-1">
@@ -36,7 +36,7 @@
         <form action="/logout" method="POST">
             @csrf
             @method('DELETE')
-            <button class="btn btn-ghost">Log Out</button>
+            <button class="btn btn-primary btn-ghost">Log Out</button>
         </form>
     @else
         <a class="btn btn-primary" href="/register">Register</a>

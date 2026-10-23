@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreSongRequest;
 use App\Http\Requests\UpdateSongRequest;
 use App\Models\Song;
+use App\Notifications\SongPublished;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -41,7 +42,7 @@ class SongController extends Controller
         $audio = request()->file('audio');
         $icon = request()->file('icon');
 
-        Auth::user()->songs()->create([
+        $song = Auth::user()->songs()->create([
             'title' => request('title'),
             'audio' => DB::raw('0x'.bin2hex(file_get_contents($audio->getRealPath()))),
             'audio_mime_type' => $audio->getMimeType(),
@@ -49,6 +50,8 @@ class SongController extends Controller
             'icon_mime_type' => $icon->getMimeType(),
             'duration' => request('duration'),
         ]);
+
+        Auth::user()->notify(new SongPublished($song));
 
         return redirect('/songs');
     }

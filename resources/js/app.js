@@ -1,3 +1,1 @@
 import './bootstrap';
-
-alert('a');

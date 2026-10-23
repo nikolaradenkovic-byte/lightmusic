@@ -1,6 +1,6 @@
 <x-layout title="Home">
     @if($songs->count())
-        <div class="mt-6">
+        <div class="mt-6 text-base-content">
             <h2 class="text-lg font-bold">Your Songs</h2>
             <ul class="mt-6 space-y-3 grid grid-cols-2 gap-x-6 gap-y-4">
                 @foreach($songs as $song)

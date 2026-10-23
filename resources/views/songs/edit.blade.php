@@ -19,9 +19,9 @@
 
             <button class="btn btn-neutral mt-4">Edit</button>
             @if ($song->is_active == true)
-                <button type="submit" form="delete-idea-form" class="btn btn-secondary mt-4">Delete</button>
+                <button type="submit" form="delete-idea-form" class="btn btn-primary mt-4">Delete</button>
             @else
-                <button type="submit" form="restore-idea-form" class="btn btn-secondary mt-4">Restore</button>
+                <button type="submit" form="restore-idea-form" class="btn btn-primary mt-4">Restore</button>
             @endif
         </fieldset>
     </form>
