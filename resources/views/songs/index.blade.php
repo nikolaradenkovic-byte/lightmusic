@@ -11,5 +11,5 @@
     @else
         <p>No Songs Yet. </p>
     @endif
-    <p class="mt-6 mb-5"><a href="/songs/create" class="underline">Create a new one.</a></p>
+    <p class="text-primary mt-6 mb-5"><a href="/songs/create" class="underline">Create a new one.</a></p>
 </x-layout>
