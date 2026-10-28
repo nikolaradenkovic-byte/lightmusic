@@ -35,26 +35,31 @@ class User extends Authenticatable
 
     public function songs(): BelongsToMany {
         return $this->belongsToMany(Song::class)
+            ->using(SongUser::class)
             ->withTimestamps();
     }
 
     public function history(): BelongsToMany {
         return $this->belongsToMany(Song::class, 'histories')
+            ->using(History::class)
             ->withTimestamps();
     }
 
     public function favorites(): BelongsToMany {
         return $this->belongsToMany(Song::class, 'favorites')
+            ->using(Favorite::class)
             ->withTimestamps();
     }
 
     public function playlists(): BelongsToMany {
         return $this->belongsToMany(Playlist::class)
+            ->using(PlaylistUser::class)
             ->withTimestamps();
     }
 
     public function albums(): BelongsToMany {
         return $this->belongsToMany(Album::class)
+            ->using(AlbumUser::class)
             ->withTimestamps();
     }
 

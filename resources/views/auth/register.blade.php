@@ -13,7 +13,7 @@
             <label class="label" for="password">Password</label>
             <input type="password" class="input" name="password" placeholder="Password" id="password" required />
 
-            <button class="btn btn-neutral mt-4">Register</button>
+            <button class="btn btn-neutral mt-4" data-test="register-button">Register</button>
         </fieldset>
     </form>
 </x-layout>

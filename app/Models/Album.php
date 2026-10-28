@@ -21,11 +21,13 @@ class Album extends Model
 
     public function users(): BelongsToMany {
         return $this->belongsToMany(User::class)
+            ->using(AlbumUser::class)
             ->withTimestamps();
     }
 
     public function songs(): BelongsToMany {
         return $this->belongsToMany(Song::class)
+            ->using(AlbumSong::class)
             ->withPivot('position')
             ->orderByPivot('position', 'asc')
             ->withTimestamps();

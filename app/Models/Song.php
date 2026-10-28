@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Models;
+
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -26,33 +27,39 @@ class Song extends Model
 
     public function users(): BelongsToMany {
         return $this->belongsToMany(User::class)
+            ->using(SongUser::class)
             ->withTimestamps();
     }
 
     public function history(): BelongsToMany {
         return $this->belongsToMany(User::class, 'histories')
+            ->using(History::class)
             ->withTimestamps();
     }
 
     public function favorites(): BelongsToMany {
         return $this->belongsToMany(User::class, 'favorites')
+            ->using(Favorite::class)
             ->withTimestamps();
     }
 
     public function albums(): BelongsToMany {
         return $this->belongsToMany(Album::class)
+            ->using(AlbumSong::class)
             ->withPivot('position')
             ->withTimestamps();
     }
 
     public function playlists(): BelongsToMany {
         return $this->belongsToMany(Playlist::class)
+            ->using(PlaylistSong::class)
             ->withPivot('position')
             ->withTimestamps();
     }
 
     public function genres(): BelongsToMany {
         return  $this->belongsToMany(Genre::class)
+            ->using(GenreSong::class)
             ->withTimestamps();
     }
 }
