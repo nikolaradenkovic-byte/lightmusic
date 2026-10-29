@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -11,12 +12,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+#[Unguarded]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, HasUuids;
-
-    protected $guarded = [];
+    use HasFactory, HasUuids, Notifiable;
 
     protected function casts(): array
     {
@@ -29,45 +29,53 @@ class User extends Authenticatable
         ];
     }
 
-    public function comments(): HasMany {
+    public function comments(): HasMany
+    {
         return $this->hasMany(Comment::class);
     }
 
-    public function songs(): BelongsToMany {
+    public function songs(): BelongsToMany
+    {
         return $this->belongsToMany(Song::class)
             ->using(SongUser::class)
             ->withTimestamps();
     }
 
-    public function history(): BelongsToMany {
+    public function history(): BelongsToMany
+    {
         return $this->belongsToMany(Song::class, 'histories')
             ->using(History::class)
             ->withTimestamps();
     }
 
-    public function favorites(): BelongsToMany {
+    public function favorites(): BelongsToMany
+    {
         return $this->belongsToMany(Song::class, 'favorites')
             ->using(Favorite::class)
             ->withTimestamps();
     }
 
-    public function playlists(): BelongsToMany {
+    public function playlists(): BelongsToMany
+    {
         return $this->belongsToMany(Playlist::class)
             ->using(PlaylistUser::class)
             ->withTimestamps();
     }
 
-    public function albums(): BelongsToMany {
+    public function albums(): BelongsToMany
+    {
         return $this->belongsToMany(Album::class)
             ->using(AlbumUser::class)
             ->withTimestamps();
     }
 
-    public function isAdmin(): bool {
+    public function isAdmin(): bool
+    {
         return $this->is_admin === true;
     }
 
-    public function isArtist(): bool {
+    public function isArtist(): bool
+    {
         return $this->is_artist === true;
     }
 }

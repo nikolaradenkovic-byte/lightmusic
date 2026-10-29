@@ -1,14 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\SessionsController;
 use App\Http\Controllers\SongController;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return 'Welcome to the home page!';
-});
+Route::get('/', fn () => 'Welcome to the home page!');
 
 Route::middleware('auth')->group(function () {
     Route::get('/songs', [SongController::class, 'index']);
@@ -34,7 +34,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [SessionsController::class, 'store']);
 });
 
-Route::get('/admin', function() {
+Route::get('/admin', function (): string {
     Gate::authorize('view-admin');
 
     return 'Private Admin ONLY area';

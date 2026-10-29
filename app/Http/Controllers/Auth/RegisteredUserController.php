@@ -11,12 +11,14 @@ use Illuminate\Validation\Rules\Password;
 
 class RegisteredUserController extends Controller
 {
-    public function create() {
+    public function create()
+    {
         return view('auth.register');
     }
 
-    public function store(Request $request) {
-        $validates = $request->validate([
+    public function store(Request $request)
+    {
+        $request->validate([
             'username' => ['required', 'string', 'max:255', 'lowercase', 'unique:users'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', Password::default()],

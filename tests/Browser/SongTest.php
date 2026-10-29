@@ -10,13 +10,13 @@ it('shows all songs', function () {
     $icon = UploadedFile::fake()->image('cover.webp', 400, 400);
 
     $user->songs()->create([
-            'title' => 'Song Title',
-            'audio' => DB::raw("X'".bin2hex(file_get_contents($audio->getRealPath()))."'"),
-            'audio_mime_type' => $audio->getMimeType(),
-            'icon' => DB::raw("X'".bin2hex(file_get_contents($icon->getRealPath()))."'"),
-            'icon_mime_type' => $icon->getMimeType(),
-            'duration' => 180,
-        ]);
+        'title' => 'Song Title',
+        'audio' => DB::raw("X'".bin2hex(file_get_contents($audio->getRealPath()))."'"),
+        'audio_mime_type' => $audio->getMimeType(),
+        'icon' => DB::raw("X'".bin2hex(file_get_contents($icon->getRealPath()))."'"),
+        'icon_mime_type' => $icon->getMimeType(),
+        'duration' => 180,
+    ]);
 
     visit('/songs')
         ->assertSee('Song Title');
@@ -29,13 +29,13 @@ it('shows a single song', function () {
     $icon = UploadedFile::fake()->image('cover.webp', 400, 400);
 
     $song = $user->songs()->create([
-            'title' => 'Song Title',
-            'audio' => DB::raw("X'".bin2hex(file_get_contents($audio->getRealPath()))."'"),
-            'audio_mime_type' => $audio->getMimeType(),
-            'icon' => DB::raw("X'".bin2hex(file_get_contents($icon->getRealPath()))."'"),
-            'icon_mime_type' => $icon->getMimeType(),
-            'duration' => 180,
-        ]);
+        'title' => 'Song Title',
+        'audio' => DB::raw("X'".bin2hex(file_get_contents($audio->getRealPath()))."'"),
+        'audio_mime_type' => $audio->getMimeType(),
+        'icon' => DB::raw("X'".bin2hex(file_get_contents($icon->getRealPath()))."'"),
+        'icon_mime_type' => $icon->getMimeType(),
+        'duration' => 180,
+    ]);
 
     visit('/songs/'.$song->id)
         ->assertSee('Play');
@@ -48,13 +48,13 @@ it('shows an edit form to update a song', function () {
     $icon = UploadedFile::fake()->image('cover.webp', 400, 400);
 
     $song = $user->songs()->create([
-            'title' => 'Song Title',
-            'audio' => DB::raw("X'".bin2hex(file_get_contents($audio->getRealPath()))."'"),
-            'audio_mime_type' => $audio->getMimeType(),
-            'icon' => DB::raw("X'".bin2hex(file_get_contents($icon->getRealPath()))."'"),
-            'icon_mime_type' => $icon->getMimeType(),
-            'duration' => 180,
-        ]);
+        'title' => 'Song Title',
+        'audio' => DB::raw("X'".bin2hex(file_get_contents($audio->getRealPath()))."'"),
+        'audio_mime_type' => $audio->getMimeType(),
+        'icon' => DB::raw("X'".bin2hex(file_get_contents($icon->getRealPath()))."'"),
+        'icon_mime_type' => $icon->getMimeType(),
+        'duration' => 180,
+    ]);
 
     visit('/songs/'.$song->id.'/edit')
         ->assertSee('Delete');

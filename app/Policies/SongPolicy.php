@@ -16,7 +16,8 @@ class SongPolicy
         return $song->users->contains($user) ? Response::allow() : Response::denyAsNotFound();
     }
 
-    public function create(User $user): bool {
+    public function create(User $user): bool
+    {
         return $user->isArtist();
     }
 }

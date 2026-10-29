@@ -2,17 +2,19 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[Unguarded]
 class Song extends Model
 {
     use HasUuids;
-    protected $guarded = [];
 
-    protected function casts(): array {
+    protected function casts(): array
+    {
         return [
             'view_count' => 'integer',
             'like_count' => 'integer',
@@ -21,44 +23,51 @@ class Song extends Model
         ];
     }
 
-    public function comments(): HasMany {
+    public function comments(): HasMany
+    {
         return $this->hasMany(Comment::class);
     }
 
-    public function users(): BelongsToMany {
+    public function users(): BelongsToMany
+    {
         return $this->belongsToMany(User::class)
             ->using(SongUser::class)
             ->withTimestamps();
     }
 
-    public function history(): BelongsToMany {
+    public function history(): BelongsToMany
+    {
         return $this->belongsToMany(User::class, 'histories')
             ->using(History::class)
             ->withTimestamps();
     }
 
-    public function favorites(): BelongsToMany {
+    public function favorites(): BelongsToMany
+    {
         return $this->belongsToMany(User::class, 'favorites')
             ->using(Favorite::class)
             ->withTimestamps();
     }
 
-    public function albums(): BelongsToMany {
+    public function albums(): BelongsToMany
+    {
         return $this->belongsToMany(Album::class)
             ->using(AlbumSong::class)
             ->withPivot('position')
             ->withTimestamps();
     }
 
-    public function playlists(): BelongsToMany {
+    public function playlists(): BelongsToMany
+    {
         return $this->belongsToMany(Playlist::class)
             ->using(PlaylistSong::class)
             ->withPivot('position')
             ->withTimestamps();
     }
 
-    public function genres(): BelongsToMany {
-        return  $this->belongsToMany(Genre::class)
+    public function genres(): BelongsToMany
+    {
+        return $this->belongsToMany(Genre::class)
             ->using(GenreSong::class)
             ->withTimestamps();
     }

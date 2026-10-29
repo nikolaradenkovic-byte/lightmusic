@@ -90,12 +90,12 @@ class SongController extends Controller
             'title' => request('title'),
         ];
 
-        if(request()->file('icon')) {
+        if (request()->file('icon')) {
             $data += [
                 'icon' => DB::raw('0x'.bin2hex(file_get_contents($icon->getRealPath()))),
                 'icon_mime_type' => $icon->getMimeType(),
             ];
-        };
+        }
 
         $song->update($data);
 
@@ -126,7 +126,8 @@ class SongController extends Controller
     /**
      *  Restore the specified resource from storage.
      */
-    public function restore(Song $song) {
+    public function restore(Song $song)
+    {
         Gate::authorize('update', $song);
 
         $song->update(['is_active' => true]);
@@ -137,7 +138,8 @@ class SongController extends Controller
     /**
      * Stream the audio.
      */
-    public function stream(Song $song) {
+    public function stream(Song $song)
+    {
         return response($song->audio)
             ->header('Content-Type', $song->audio_mime_type)
             ->header('Content-Length', strlen($song->audio))
@@ -145,7 +147,8 @@ class SongController extends Controller
             ->header('Content-Disposition', 'inline');
     }
 
-    public function icon(Song $song) {
+    public function icon(Song $song)
+    {
         return response($song->icon)
             ->header('Content-Type', $song->icon_mime_type)
             ->header('Content-Disposition', 'inline');

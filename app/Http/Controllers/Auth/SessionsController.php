@@ -9,7 +9,6 @@ use Illuminate\Validation\Rules\Password;
 
 class SessionsController extends Controller
 {
-
     /**
      * Show the form for creating a new resource.
      */
@@ -28,7 +27,7 @@ class SessionsController extends Controller
             'password' => ['required', 'string', Password::default()],
         ]);
 
-        if(Auth::attempt($validated)) {
+        if (Auth::attempt($validated)) {
             $request->session()->regenerate();
 
             return redirect('/songs');

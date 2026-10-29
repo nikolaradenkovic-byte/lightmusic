@@ -36,6 +36,7 @@ class SongPublished extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         $url = url('/songs/'.$this->song->id);
+
         return (new MailMessage)
             ->greeting('Hello')
             ->line('You published a new song.')
