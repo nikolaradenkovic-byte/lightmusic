@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('title')->index();
             $table->integer('view_count')->default(0);
             $table->integer('like_count')->default(0);
-            $table->text('lyrics')->nullable();
+            $table->json('lyrics')->default('[]');
             $table->unsignedInteger('duration');
             $table->boolean('is_active')->default(true);
             $table->binary('audio');

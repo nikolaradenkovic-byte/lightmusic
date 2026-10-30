@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
 
 it('shows all songs', function () {
@@ -58,4 +59,16 @@ it('shows an edit form to update a song', function () {
 
     visit('/songs/'.$song->id.'/edit')
         ->assertSee('Delete');
+});
+
+test('comments belong to user', function () {
+    $user = User::factory()->create();
+
+    expect($user->comments)->toBeInstanceOf(Collection::class);
+});
+
+test('songs belong to user', function () {
+    $user = User::factory()->create();
+
+    expect($user->songs)->toBeInstanceOf(Collection::class);
 });

@@ -2,13 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Unguarded;
+use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Unguarded]
 class Song extends Model
 {
     use HasUuids;
@@ -20,8 +19,15 @@ class Song extends Model
             'like_count' => 'integer',
             'duration' => 'integer',
             'is_active' => 'boolean',
+            'lyrics' => AsArrayObject::class,
         ];
     }
+
+    protected $attributes = [
+        'is_active' => true,
+        'view_count' => 0,
+        'like_count' => 0,
+    ];
 
     public function comments(): HasMany
     {

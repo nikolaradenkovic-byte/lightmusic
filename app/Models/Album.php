@@ -2,12 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-#[Unguarded]
 class Album extends Model
 {
     use HasUuids;
@@ -19,6 +17,11 @@ class Album extends Model
             'is_active' => 'boolean',
         ];
     }
+
+    protected $attributes = [
+        'is_active' => true,
+        'is_public' => false,
+    ];
 
     public function users(): BelongsToMany
     {

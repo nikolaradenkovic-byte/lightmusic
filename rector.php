@@ -39,7 +39,4 @@ return RectorConfig::configure()
         typeDeclarations: true,
         privatization: true,
         earlyReturn: true,
-    )
-    ->withRules([
-        SafeDeclareStrictTypesRector::class,
-    ]);
+    );
