@@ -8,7 +8,7 @@ use App\Http\Controllers\SongController;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => 'Welcome to the home page!');
+Route::get('/', fn () => view('welcome'));
 
 Route::middleware('auth')->group(function () {
     Route::get('/songs', [SongController::class, 'index']);

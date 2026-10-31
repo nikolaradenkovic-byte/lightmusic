@@ -1,19 +1,30 @@
-<x-layout>
-    <form action="/register" method="POST">
-        @csrf
-        <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 mx-auto">
-            <legend class="fieldset-legend">Register</legend>
+<x-layout.layout>
+    <div class="flex min-h-[calc(100dvh-4rem)] items-center justify-center px-4">
+        <div class="w-full max-w-md">
+            <div class="text-center">
+                <h1 class="text-3xl font-bold tracking-tight">Register an account</h1>
+                <p class="text-muted-foreground mt-1">Start listening to music today.</p>
+            </div>
 
-            <label class="label" for="username">Username</label>
-            <input class="input" name="username" placeholder="Username" id="username" required />
+            <form action="/register" method="POST" class="mt-10 space-y-4">
+            @csrf
 
-            <label class="label" for="email">Email</label>
-            <input type="email" class="input" name="email" placeholder="Email" id="email" required />
+                <div class="space-y-2">
+                    <label for="username" class="label">Username</label>
+                    <input type="text" class="input" id="username" name="username">
+                </div>
+                <div class="space-y-2">
+                    <label for="email" class="label">Email</label>
+                    <input type="email" class="input" id="email" name="email">
+                </div>
+                <div class="space-y-2">
+                    <label for="password" class="label">Password</label>
+                    <input type="password" class="input" id="password" name="password">
+                </div>
 
-            <label class="label" for="password">Password</label>
-            <input type="password" class="input" name="password" placeholder="Password" id="password" required />
-
-            <button class="btn btn-neutral mt-4" data-test="register-button">Register</button>
-        </fieldset>
-    </form>
-</x-layout>
+                <button type="submit" class="btn mt-2 h-10 w-full">Create Account</button>
+                {{-- 15:34 --}}
+            </form>
+        </div>
+    </div>
+</x-layout.layout>
