@@ -1,4 +1,4 @@
-<x-layout.layout>
+<x-layout>
     <form method="POST" enctype="multipart/form-data" action="/songs/{{ $song->id }}">
         @csrf
         @method('PATCH')
@@ -33,4 +33,4 @@
         @csrf
         @method('PATCH')
     </form>
-</x-layout.layout>
+</x-layout>

@@ -1,4 +1,4 @@
-<x-layout.layout title="Home">
+<x-layout title="Home">
     @if($songs->count())
         <div class="mt-6 text-base-content">
             <h2 class="text-lg font-bold">Your Songs</h2>
@@ -12,4 +12,4 @@
         <p>No Songs Yet. </p>
     @endif
     <p class="text-primary mt-6 mb-5"><a href="/songs/create" class="underline">Create a new one.</a></p>
-</x-layout.layout>
+</x-layout>

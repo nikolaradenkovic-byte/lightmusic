@@ -27,15 +27,15 @@ class SessionsController extends Controller
             'password' => ['required', 'string', Password::default()],
         ]);
 
-        if (Auth::attempt($validated)) {
-            $request->session()->regenerate();
-
-            return redirect('/songs');
+        if (! Auth::attempt($validated)) {
+            return back()
+                ->withErrors(['password' => 'We are unable to authenticate using the provided credentials.'])
+                ->withInput();
         }
 
-        return back()->withErrors([
-            'username' => 'The provided credentials do not match our records.',
-        ]);
+        $request->session()->regenerate();
+
+        return redirect()->intended('/songs')->with('success', 'You are now logged in.');
     }
 
     /**
@@ -45,6 +45,6 @@ class SessionsController extends Controller
     {
         Auth::logout();
 
-        return redirect('/songs');
+        return redirect('/');
     }
 }

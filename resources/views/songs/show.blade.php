@@ -1,4 +1,4 @@
-<x-layout.layout>
+<x-layout>
     <div class="card bg-base-300 p-6">
         <figure class="px-10 pt-10">
             <img
@@ -23,4 +23,4 @@
                 <button class="btn btn-soft btn-primary">Play</button>
             </div>
     </div>
-</x-layout.layout>
+</x-layout>

@@ -1,4 +1,4 @@
-<x-layout.layout title="Home">
+<x-layout title="Home">
     <form method="POST" enctype="multipart/form-data" action="/songs">
         @csrf
         <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 mx-auto">
@@ -34,4 +34,4 @@
             };
         });
     </script>
-</x-layout.layout>
+</x-layout>
