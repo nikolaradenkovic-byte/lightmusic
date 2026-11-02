@@ -61,13 +61,13 @@ it('shows an edit form to update a song', function () {
         ->assertSee('Delete');
 });
 
-test('comments belong to user', function () {
+it('comments belong to user', function () {
     $user = User::factory()->create();
 
     expect($user->comments)->toBeInstanceOf(Collection::class);
 });
 
-test('songs belong to user', function () {
+it('songs belong to user', function () {
     $user = User::factory()->create();
 
     expect($user->songs)->toBeInstanceOf(Collection::class);
