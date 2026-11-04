@@ -17,8 +17,10 @@ class SongController extends Controller
      */
     public function index()
     {
+        $songs = Auth::user()->songs()->get();
+
         return view('songs.index', [
-            'songs' => Auth::user()->songs->where('is_active', true),
+            'songs' => $songs,
         ]);
     }
 
@@ -39,16 +41,16 @@ class SongController extends Controller
     {
         Gate::authorize('create', Song::class);
 
-        $audio = request()->file('audio');
-        $icon = request()->file('icon');
+        $audio = $request->file('audio');
+        $icon = $request->file('icon');
 
         $song = Auth::user()->songs()->create([
-            'title' => request('title'),
+            'title' => $request->input('title'),
             'audio' => DB::raw('0x'.bin2hex(file_get_contents($audio->getRealPath()))),
             'audio_mime_type' => $audio->getMimeType(),
             'icon' => DB::raw('0x'.bin2hex(file_get_contents($icon->getRealPath()))),
             'icon_mime_type' => $icon->getMimeType(),
-            'duration' => request('duration'),
+            'duration' => $request->integer('duration'),
         ]);
 
         Auth::user()->notify(new SongPublished($song));
@@ -85,12 +87,12 @@ class SongController extends Controller
     {
         Gate::authorize('update', $song);
 
-        $icon = request()->file('icon');
+        $icon = $request->file('icon');
         $data = [
-            'title' => request('title'),
+            'title' => $request->input('title'),
         ];
 
-        if (request()->file('icon')) {
+        if ($request->file('icon')) {
             $data += [
                 'icon' => DB::raw('0x'.bin2hex(file_get_contents($icon->getRealPath()))),
                 'icon_mime_type' => $icon->getMimeType(),
