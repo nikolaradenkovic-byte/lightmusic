@@ -3,7 +3,22 @@
         <header class="py-8 md:py-12">
             <h1 class="text-3xl font-bold">Songs</h1>
             <p class="text-muted-foreground text-sm mt-2">Publish your songs. Make tunes.</p>
+            <x-card
+                x-data
+                @click="$dispatch('open-modal', 'create-song')"
+                is="button"
+                type="button"
+                class="mt-10 cursor-pointer h-32 w-full text-left"
+                >
+                <p>Add a new song to the library.</p>
+            </x-card>
         </header>
+
+        <div>
+            <a href="/songs" class="btn {{ request()->has('is_active') ? (request('is_active') != 'false' && request('is_active') != 'true') ? '' : 'btn-outlined' : '' }}">All <span class="text-xs pl-3">{{ $statusCounts->get('all') }}</span></a>
+            <a href="/songs?is_active=false" class="btn {{ request('is_active') === 'false' ? '' : 'btn-outlined' }}">Private <span class="text-xs pl-3">{{ $statusCounts->get('0') }}</span></a>
+            <a href="/songs?is_active=true" class="btn {{ request('is_active') === 'true' ? '' : 'btn-outlined' }}">Public <span class="text-xs pl-3">{{ $statusCounts->get('1') }}</span></a>
+        </div>
 
         <div class="mt-10 text-muted-foreground">
             <div class="grid md:grid-cols-2 gap-6">
@@ -27,5 +42,18 @@
                 @endforelse
             </div>
         </div>
+
+        <x-modal name="create-song" title="New Song">
+            <form method="POST" action="{{ route('song.store') }}">
+                @csrf
+                <div class="space-y-6">
+                    <x-form.field
+                    label="Title"
+                    name="title"
+                    placeholder="Enter a title for your song"
+                    autofocus/>
+                </div>
+            </form>
+        </x-modal>
     </div>
 </x-layout>

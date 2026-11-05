@@ -6,6 +6,7 @@ use App\Http\Requests\StoreSongRequest;
 use App\Http\Requests\UpdateSongRequest;
 use App\Models\Song;
 use App\Notifications\SongPublished;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -15,12 +16,18 @@ class SongController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $songs = Auth::user()->songs()->get();
+        $user = Auth::user();
+
+        $songs = $user
+            ->songs()
+            ->when(in_array($request->is_active, ['true', 'false']), fn ($query) => $query->where('is_active', $request->is_active))
+            ->get();
 
         return view('songs.index', [
             'songs' => $songs,
+            'statusCounts' => Song::statusCounts(Auth::user()),
         ]);
     }
 
@@ -113,7 +120,7 @@ class SongController extends Controller
 
         $song->update(['is_active' => false]);
 
-        return redirect('/songs');
+        return to_route('song.index');
     }
 
     public function inactive()

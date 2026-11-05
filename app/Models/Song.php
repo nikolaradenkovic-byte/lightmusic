@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
 class Song extends Model
 {
@@ -28,6 +29,18 @@ class Song extends Model
         'view_count' => 0,
         'like_count' => 0,
     ];
+
+    public static function statusCounts(User $user): Collection
+    {
+        $counts = $user->songs()
+            ->selectRaw('is_active, count(*) as count')->groupBy('is_active')->pluck('count', 'is_active');
+
+        return collect([true, false])
+            ->mapWithKeys(fn ($is_active) => [
+                $is_active => $counts->get($is_active, 0),
+            ])
+            ->put('all', $user->songs()->count());
+    }
 
     public function comments(): HasMany
     {

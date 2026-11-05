@@ -1,26 +1,53 @@
 <x-layout>
-    <div class="card bg-base-300 p-6">
-        <figure class="px-10 pt-10">
-            <img
-                src="/songs/{{ $song->id }}/icon"
-                alt="{{ $song->title }}"
-                class="rounded-xl w-60" />
-        </figure>
-        <div class="card-body">
-            <p class="card-title">{{ $song->title }}</p>
-            <p>{{ floor($song->duration / 60) }}:{{ sprintf('%02d', $song->duration % 60) }}</p>
-            <div class="card-actions">
-                <audio controls class="h-8 max-w-xs rounded-md">
-                    <source src="/songs/{{ $song->id }}/stream" type="{{ $song->audio_mime_type }}">
-                        Your browser does not support the audio element.
-                </audio>
+    <div class="py-8 max-w-4xl mx-auto">
+        <div class="flex justify-between items-center">
+            <a href="{{ route('song.index') }}" class="flex items-center gap-x-2 text-sm font-medium">
+                <x-icons.arrow-back />
+                Back to Songs</a>
+            <div class="gap-x-3 flex items-center text-sm font-medium">
+                <button class="btn btn-outlined flex items-center gap-x-2">
+                    <x-icons.external />
+
+                    Edit Idea
+                </button>
+                <form method="POST" action="{{ route('song.destroy', $song) }}">
+                    @csrf
+                    @method('DELETE')
+
+                    <button class="btn btn-outlined text-red-500">Delete</button>
+                </form>
+
             </div>
         </div>
-            <div class="mt-6">
-                @can('update', $song)
-                    <a href="/songs/{{ $song->id }}/edit" class="btn btn-soft btn-accent">Edit</a>
-                @endcan
-                <button class="btn btn-soft btn-primary">Play</button>
+
+        <div class="mt-8 space-y-6">
+            <h1 class="font-bold text-4xl">{{ $song->title }}</h1>
+
+            <div class="mt-2 flex gap-x-3 items-center">
+                <x-song.status-label :active="$song->is_active">{{ $song->is_active ? 'Public' : 'Private' }}</x-song.status-label>
+                <div class="text-muted-foreground text-sm">{{ $song->created_at->diffForHumans() }}</div>
             </div>
+
+            <x-card class="mt-6">
+                @foreach ($song->users as $user)
+                    <div class="text-foreground max-w-none cursor-pointer">{{ $user->username }}</div>
+                @endforeach
+                <div class="text-foreground max-w-none cursor-pointer">{{ floor($song->duration / 60) }}:{{ sprintf('%02d', $song->duration % 60) }}</div>
+            </x-card>
+
+            @if($song->lyrics->count())
+            <div>
+                <h3 class="font-bold text-xl mt-6">Lyrics</h3>
+                <div class="mt-3 space-y-2">
+                    @foreach ($song->lyrics as $lyric)
+                        <x-card class="text-primary font-medium flex gap-x-3 items-center">
+                            {{ $lyric['time'] }}
+                            {{ $lyric['text'] }}</x-card>
+                    @endforeach
+                </div>
+            </div>
+            @endif
+        </div>
+
     </div>
 </x-layout>
