@@ -23,6 +23,7 @@ class SongController extends Controller
         $songs = $user
             ->songs()
             ->when(in_array($request->is_active, ['true', 'false']), fn ($query) => $query->where('is_active', $request->is_active))
+            ->latest()
             ->get();
 
         return view('songs.index', [
@@ -46,6 +47,8 @@ class SongController extends Controller
      */
     public function store(StoreSongRequest $request)
     {
+        dd($request->all());
+
         Gate::authorize('create', Song::class);
 
         $audio = $request->file('audio');

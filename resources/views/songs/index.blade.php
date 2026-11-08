@@ -8,6 +8,7 @@
                 @click="$dispatch('open-modal', 'create-song')"
                 is="button"
                 type="button"
+                data-test="create-song-button"
                 class="mt-10 cursor-pointer h-32 w-full text-left"
                 >
                 <p>Add a new song to the library.</p>
@@ -44,14 +45,116 @@
         </div>
 
         <x-modal name="create-song" title="New Song">
-            <form method="POST" action="{{ route('song.store') }}">
+            <form x-data="{
+                is_active: 0,
+                newLyric: '',
+                newTime: 0,
+                lyrics: [],
+            }"
+            method="POST"
+            action="{{ route('song.store') }}"
+            >
                 @csrf
                 <div class="space-y-6">
                     <x-form.field
                     label="Title"
                     name="title"
                     placeholder="Enter a title for your song"
-                    autofocus/>
+                    autofocus
+                    required
+                />
+
+                    <div class="space-y-2">
+                        <label for="is_active" class="label">Status</label>
+
+                        <div class="flex gap-x-3">
+                            <button
+                                type="button"
+                                @click="is_active = 0"
+                                data-test="button-private"
+                                class="btn flex-1 h-10"
+                                :class="{'btn-outlined': is_active !== 0}"
+                            >
+                                Private
+                            </button>
+                            <button
+                                type="button"
+                                @click="is_active = 1"
+                                data-test="button-public"
+                                class="btn flex-1 h-10"
+                                :class="{'btn-outlined': is_active !== 1}"
+                            >
+                                Public
+
+                            </button>
+
+                            <input type="hidden" name="is_active" :value="is_active" class="input">
+                        </div>
+
+                        <x-form.error name="is_active" />
+                    </div>
+
+                    <x-form.field
+                        label="Description"
+                        name="description"
+                        type="textarea"
+                        placeholder="Describe your song..."
+                    />
+
+                    <div>
+                        <fieldset class="space-y-3">
+                            <legend class="label">Lyrics</legend>
+
+                            <template x-for="(lyric, index) in lyrics" :key="index">
+                                <div class="flex gap-x-2 items-center">
+                                    <input :name="`lyrics[${index}][time]`" x-model="lyric.time" class="input w-30">
+                                    <input :name="`lyrics[${index}][text]`" x-model="lyric.text" class="input flex-1">
+                                    <button
+                                        type="button"
+                                        aria-label="Remove lyric"
+                                        @click="lyrics.splice(index, 1)"
+                                        class="form-muted-icon"
+                                    >
+                                        <x-icons.close/>
+                                    </button>
+                                </div>
+                            </template>
+
+                            <div class="flex gap-x-2 items-center">
+                                <input
+                                    x-model="newTime"
+                                    type="number"
+                                    id="new-timestamp"
+                                    data-text="new-timestamp"
+                                    placeholder="0"
+                                    class="input w-30"
+                                >
+                                <input
+                                    x-model="newLyric"
+                                    type="text"
+                                    id="new-lyric"
+                                    data-test="new-lyric"
+                                    placeholder="Enter song lyrics"
+                                    class="input flex-1"
+                                >
+                                <button
+                                    type="button"
+                                    @click="lyrics.push({ text: newLyric, time: parseInt(newTime) }); newLyric = ''; newTime = 0"
+                                    :disabled="newLyric.trim().length === 0"
+                                    data-test="submit-new-lyric-button"
+                                    aria-label="Add a new lyric"
+                                    class="form-muted-icon"
+                                >
+                                    <x-icons.close class="rotate-45"/>
+                                </button>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="flex justify-end gap-x-5">
+                        <button type="button" @click="$dispatch('close-modal')">Cancel</button>
+                        <button type="submit" class="btn">Create</button>
+                    </div>
                 </div>
             </form>
         </x-modal>

@@ -4,6 +4,7 @@
     x-data="{ show: false, name: @js($name) }"
     x-show="show"
     @open-modal.window="if($event.detail === name) show = true"
+    @close-modal.window="show = false"
     @keydown.escape.window="show = false"
     class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs"
     x-transition:enter="ease-out duration-200"
