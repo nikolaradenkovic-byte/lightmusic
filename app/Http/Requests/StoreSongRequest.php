@@ -30,6 +30,11 @@ class StoreSongRequest extends FormRequest
             'audio' => ['required', 'file', 'mimes:mp3', 'max:8192'],
             'icon' => ['required', 'file', 'mimes:webp', 'max:1024'],
             'duration' => ['required', 'integer', 'min:5'],
+            'lyrics' => ['nullable', 'array'],
+            'lyrics.*.time' => ['required_with:lyrics', 'integer', 'min:0'],
+            'lyrics.*.text' => ['required_with:lyrics', 'string', 'max:255'],
+            'genres' => ['nullable', 'array'],
+            'genres.*' => ['uuid'],
             'is_active' => ['required', 'boolean'],
         ];
     }

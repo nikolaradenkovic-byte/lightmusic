@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreSongRequest;
 use App\Http\Requests\UpdateSongRequest;
+use App\Models\Genre;
 use App\Models\Song;
 use App\Notifications\SongPublished;
 use Illuminate\Http\Request;
@@ -28,6 +29,7 @@ class SongController extends Controller
 
         return view('songs.index', [
             'songs' => $songs,
+            'genres' => Genre::orderBy('name')->get(),
             'statusCounts' => Song::statusCounts(Auth::user()),
         ]);
     }
@@ -62,6 +64,8 @@ class SongController extends Controller
             'icon_mime_type' => $icon->getMimeType(),
             'duration' => $request->integer('duration'),
         ]);
+
+        $song->genres()->sync($request->array('genres'));
 
         Auth::user()->notify(new SongPublished($song));
 

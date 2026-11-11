@@ -30,6 +30,11 @@
                             <x-song.status-label active="{{ $song->is_active }}">
                                 {{ $song->is_active ? 'Public' : 'Private' }}
                             </x-song.status-label>
+                            @if($song->genres->count())
+                                @foreach ($song->genres as $genre)
+                                    <x-song.status-label genre="1" >{{ $genre->name }}</x-song.status-label>
+                                @endforeach
+                            @endif
                         </div>
                         <div class="mt-4 flex items-center justify-between line-clamp-3">
                             <div>{{ floor($song->duration / 60) }}:{{ sprintf('%02d', $song->duration % 60) }}</div>
@@ -100,6 +105,15 @@
                         type="textarea"
                         placeholder="Describe your song..."
                     />
+
+                    <div>
+                        <label for="genres" class="label">Genres</label>
+                        <select name="genres[]" id="genres" class="input h-auto" multiple>
+                            @foreach ($genres as $genre)
+                                <option value="{{ $genre->id }}" {{ in_array($genre->id, old('genres', [])) ? 'selected' : '' }}>{{ $genre->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
 
                     <div>
                         <fieldset class="space-y-3">

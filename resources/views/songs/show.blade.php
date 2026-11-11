@@ -25,6 +25,11 @@
 
             <div class="mt-2 flex gap-x-3 items-center">
                 <x-song.status-label :active="$song->is_active">{{ $song->is_active ? 'Public' : 'Private' }}</x-song.status-label>
+                @if($song->genres->count())
+                    @foreach ($song->genres as $genre)
+                        <x-song.status-label genre="1" >{{ $genre->name }}</x-song.status-label>
+                    @endforeach
+                @endif
                 <div class="text-muted-foreground text-sm">{{ $song->created_at->diffForHumans() }}</div>
             </div>
 
