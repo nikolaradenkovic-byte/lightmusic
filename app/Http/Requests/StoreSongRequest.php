@@ -6,7 +6,6 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class StoreSongRequest extends FormRequest
 {
@@ -27,8 +26,8 @@ class StoreSongRequest extends FormRequest
     {
         return [
             'title' => ['required', 'min:5', 'max:255'],
-            'audio' => ['required', 'file', 'mimes:mp3', 'max:8192'],
-            'icon' => ['required', 'file', 'mimes:webp', 'max:1024'],
+            'audio' => ['required', 'file', 'max:8192'],
+            'icon' => ['required', 'image', 'mimes:webp', 'max:1024'],
             'duration' => ['required', 'integer', 'min:5'],
             'lyrics' => ['nullable', 'array'],
             'lyrics.*.time' => ['required_with:lyrics', 'integer', 'min:0'],

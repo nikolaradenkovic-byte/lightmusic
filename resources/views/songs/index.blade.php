@@ -25,6 +25,11 @@
             <div class="grid md:grid-cols-2 gap-6">
                 @forelse ($songs as $song)
                     <x-card href="{{ route('song.show', $song) }}">
+                        @if($song->id)
+                            <div class="mb-4 -mx-4 -mt-4 rounded-t-lg overflow-hidden">
+                                <img src="/songs/{{ $song->id }}/icon" alt="" class="w-full h-auto object-cover">
+                            </div>
+                        @endif
                         <h3 class="text-foreground text-lg">{{ $song->title }}</h3>
                         <div class="mt-1">
                             <x-song.status-label active="{{ $song->is_active }}">
@@ -58,6 +63,7 @@
             }"
             method="POST"
             action="{{ route('song.store') }}"
+            enctype="multipart/form-data"
             >
                 @csrf
                 <div class="space-y-6">
@@ -99,12 +105,36 @@
                         <x-form.error name="is_active" />
                     </div>
 
-                    <x-form.field
-                        label="Description"
-                        name="description"
-                        type="textarea"
-                        placeholder="Describe your song..."
-                    />
+                    <div>
+                        <label for="icon" class="label">Featured Image</label>
+                        <input type="file" name="icon" accept=".webp">
+                        <x-form.error name="icon" />
+                    </div>
+
+                    <div x-data="{
+                    duration: '',
+                    extractDuration(event) {
+                        const file = event.target.files[0];
+                        if (!file) return;
+
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            const audio = new Audio();
+                            audio.src = e.target.result;
+                            audio.addEventListener('loadedmetadata', () => {
+                                this.duration = Math.round(audio.duration);
+                            });
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                }">
+                        <label for="audio" class="label">Song</label>
+                        <input type="file" name="audio" accept=".mp3" @change="extractDuration($event)">
+                        <x-form.error name="audio" />
+
+                        <input type="hidden" name="duration" class="input" x-model="duration">
+                        <p x-text="duration"></p>
+                    </div>
 
                     <div>
                         <label for="genres" class="label">Genres</label>

@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\CreateSong;
 use App\Http\Requests\StoreSongRequest;
 use App\Http\Requests\UpdateSongRequest;
 use App\Models\Genre;
 use App\Models\Song;
-use App\Notifications\SongPublished;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -47,29 +47,13 @@ class SongController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreSongRequest $request)
+    public function store(StoreSongRequest $request, CreateSong $action)
     {
-        dd($request->all());
-
         Gate::authorize('create', Song::class);
 
-        $audio = $request->file('audio');
-        $icon = $request->file('icon');
+        $action->handle($request->safe()->all());
 
-        $song = Auth::user()->songs()->create([
-            'title' => $request->input('title'),
-            'audio' => DB::raw('0x'.bin2hex(file_get_contents($audio->getRealPath()))),
-            'audio_mime_type' => $audio->getMimeType(),
-            'icon' => DB::raw('0x'.bin2hex(file_get_contents($icon->getRealPath()))),
-            'icon_mime_type' => $icon->getMimeType(),
-            'duration' => $request->integer('duration'),
-        ]);
-
-        $song->genres()->sync($request->array('genres'));
-
-        Auth::user()->notify(new SongPublished($song));
-
-        return redirect('/songs');
+        return to_route('song.index')->with('success', 'Song created!');
     }
 
     /**

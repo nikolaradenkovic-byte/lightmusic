@@ -21,6 +21,11 @@
         </div>
 
         <div class="mt-8 space-y-6">
+            @if($song->id)
+                <div class="rounded-lg overflow-hidden">
+                    <img src="/songs/{{ $song->id }}/icon" alt="" class="w-full h-auto object-cover">
+                </div>
+            @endif
             <h1 class="font-bold text-4xl">{{ $song->title }}</h1>
 
             <div class="mt-2 flex gap-x-3 items-center">

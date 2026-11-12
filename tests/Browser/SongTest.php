@@ -39,7 +39,7 @@ it('shows a single song', function () {
     ]);
 
     visit('/songs/'.$song->id)
-        ->assertSee('Play');
+        ->assertSee('Back to Songs');
 });
 
 it('shows an edit form to update a song', function () {
