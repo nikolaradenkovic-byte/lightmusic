@@ -57,7 +57,7 @@ it('shows an edit form to update a song', function () {
         'duration' => 180,
     ]);
 
-    visit('/songs/'.$song->id.'/edit')
+    visit('/songs/'.$song->id)
         ->assertSee('Delete');
 });
 

@@ -5,7 +5,11 @@
                 <x-icons.arrow-back />
                 Back to Songs</a>
             <div class="gap-x-3 flex items-center text-sm font-medium">
-                <button class="btn btn-outlined flex items-center gap-x-2">
+                <button
+                    x-data
+                    class="btn btn-outlined flex items-center gap-x-2"
+                    data-test="edit-song-button"
+                    @click="$dispatch('open-modal', 'edit-song')">
                     <x-icons.external />
 
                     Edit Idea
@@ -23,7 +27,7 @@
         <div class="mt-8 space-y-6">
             @if($song->id)
                 <div class="rounded-lg overflow-hidden">
-                    <img src="/songs/{{ $song->id }}/icon" alt="" class="w-full h-auto object-cover">
+                    <img src="/songs/{{ $song->id }}/icon" alt="" class="w-full aspect-video object-cover">
                 </div>
             @endif
             <h1 class="font-bold text-4xl">{{ $song->title }}</h1>
@@ -58,6 +62,8 @@
             </div>
             @endif
         </div>
+
+        <x-song.modal :song="$song" :genres="$genres"/>
 
     </div>
 </x-layout>

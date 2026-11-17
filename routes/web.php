@@ -18,7 +18,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/songs', [SongController::class, 'store'])->name('song.store');
     Route::get('/songs/{song}', [SongController::class, 'show'])->name('song.show');
     Route::get('/songs/{song}/edit', [SongController::class, 'edit']);
-    Route::patch('/songs/{song}', [SongController::class, 'update']);
+    Route::patch('/songs/{song}', [SongController::class, 'update'])->name('song.update');
     Route::delete('/songs/{song}', [SongController::class, 'destroy'])->name('song.destroy');
     Route::get('/songs/{song}/stream', [SongController::class, 'stream']);
     Route::get('/songs/{song}/icon', [SongController::class, 'icon']);

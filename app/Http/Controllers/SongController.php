@@ -63,6 +63,7 @@ class SongController extends Controller
     {
         return view('songs.show', [
             'song' => $song,
+            'genres' => Genre::orderBy('name')->get(),
         ]);
     }
 
@@ -112,15 +113,6 @@ class SongController extends Controller
         $song->update(['is_active' => false]);
 
         return to_route('song.index');
-    }
-
-    public function inactive()
-    {
-        Gate::authorize('create', Song::class);
-
-        return view('songs.inactive', [
-            'songs' => Auth::user()->songs->where('is_active', false),
-        ]);
     }
 
     /**

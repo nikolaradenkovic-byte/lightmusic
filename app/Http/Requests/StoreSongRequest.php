@@ -26,7 +26,7 @@ class StoreSongRequest extends FormRequest
     {
         return [
             'title' => ['required', 'min:5', 'max:255'],
-            'audio' => ['required', 'file', 'max:8192'],
+            'audio' => ['required', 'file', 'mimes:mp3', 'max:8192'],
             'icon' => ['required', 'image', 'mimes:webp', 'max:1024'],
             'duration' => ['required', 'integer', 'min:5'],
             'lyrics' => ['nullable', 'array'],
