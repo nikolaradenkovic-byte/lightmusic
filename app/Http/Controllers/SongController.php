@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Actions\CreateSong;
+use App\Actions\UpdateSong;
 use App\Http\Requests\StoreSongRequest;
 use App\Http\Requests\UpdateSongRequest;
 use App\Models\Genre;
@@ -82,25 +83,13 @@ class SongController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateSongRequest $request, Song $song)
+    public function update(UpdateSongRequest $request, Song $song, UpdateSong $action)
     {
         Gate::authorize('update', $song);
 
-        $icon = $request->file('icon');
-        $data = [
-            'title' => $request->input('title'),
-        ];
+        $action->handle($request->safe()->all(), $song);
 
-        if ($request->file('icon')) {
-            $data += [
-                'icon' => DB::raw('0x'.bin2hex(file_get_contents($icon->getRealPath()))),
-                'icon_mime_type' => $icon->getMimeType(),
-            ];
-        }
-
-        $song->update($data);
-
-        return redirect("/songs/{$song->id}");
+        return back()->with('success', 'Song updated');
     }
 
     /**
