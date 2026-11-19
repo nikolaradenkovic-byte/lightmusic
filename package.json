@@ -19,7 +19,7 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "dependencies": {
-        "@tailwindcss/typography": "^0.5.20",
+        "@tailwindcss/typography": "github:tailwindcss/typography",
         "alpinejs": "^3.17.5",
         "axios": "^1.20.0",
         "playwright": "^1.64.1"
