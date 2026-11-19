@@ -41,4 +41,5 @@
             @method('DELETE')
         </form>
     @endif
+
 </x-layout.layout>

@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -81,5 +82,10 @@ class User extends Authenticatable
     public function isArtist(): bool
     {
         return $this->is_artist === true;
+    }
+
+    public function formattedBiography(): Attribute
+    {
+        return Attribute::get(fn ($value, $attributes) => str($attributes['biography'])->markdown());
     }
 }
