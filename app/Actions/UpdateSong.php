@@ -15,17 +15,17 @@ class UpdateSong
         ])->toArray();
 
         $icon = $attributes['icon'] ?? null;
-        if($icon instanceof UploadedFile) {
+        if ($icon instanceof UploadedFile) {
             $data['icon'] = DB::raw('0x'.bin2hex(file_get_contents($icon->getRealPath())));
             $data['icon_mime_type'] = $icon->getMimeType();
         }
 
         $genres = collect($attributes['genres'] ?? [])->toArray();
 
-        DB::transaction(function () use ($song, $data, $icon, $genres) {
+        DB::transaction(function () use ($song, $data, $genres) {
             $song->update($data);
 
-            if (!empty($genres)) {
+            if (! empty($genres)) {
                 $song->genres()->sync($genres);
             }
         });

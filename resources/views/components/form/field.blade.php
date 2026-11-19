@@ -9,6 +9,7 @@
         <textarea
             name="{{ $name }}"
             id="{{ $name }}"
+            value="{{ old($name, $value) }}"
             class="textarea"
             {{  $attributes }}
         >{{ old($name, $value) }}</textarea>

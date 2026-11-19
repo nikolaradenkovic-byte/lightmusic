@@ -78,7 +78,6 @@
                             <x-form.error name="audio" />
 
                             <input type="hidden" name="duration" class="input" x-model="duration">
-                            <p x-text="duration"></p>
                         </div>
                     @endunless
 

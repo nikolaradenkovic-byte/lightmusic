@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\SessionsController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SongController;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +24,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/songs/{song}/stream', [SongController::class, 'stream']);
     Route::get('/songs/{song}/icon', [SongController::class, 'icon']);
     Route::patch('/songs/{song}/restore', [SongController::class, 'restore']);
+
+    Route::get('/profile/{user}/icon', [ProfileController::class, 'icon'])->name('profile.icon');
+    Route::delete('/profile/{user}/icon', [ProfileController::class, 'removeicon'])->name('profile.removeicon');
+    Route::patch('/profile/{user}/artist', [ProfileController::class, 'artist'])->name('profile.artist');
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile/edit', [ProfileController::class, 'update'])->name('profile.update');
 
     Route::delete('/logout', [SessionsController::class, 'destroy']);
 });

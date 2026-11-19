@@ -26,7 +26,7 @@ class UpdateSongRequest extends FormRequest
     {
         return [
             'title' => ['required', 'min:5', 'max:255'],
-            'icon' => ['nullable', 'file', 'mimes:webp', 'max:1024'],
+            'icon' => ['nullable', 'image', 'mimes:webp', 'max:1024'],
             'lyrics' => ['nullable', 'array'],
             'lyrics.*.time' => ['required_with:lyrics', 'integer', 'min:0'],
             'lyrics.*.text' => ['required_with:lyrics', 'string', 'max:255'],

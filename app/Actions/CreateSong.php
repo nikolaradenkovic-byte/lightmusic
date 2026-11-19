@@ -38,9 +38,9 @@ class CreateSong
                 )
             );
 
-        if (!empty($genres)) {
-            $song->genres()->sync($genres);
-        }
+            if (! empty($genres)) {
+                $song->genres()->sync($genres);
+            }
 
             return $song;
         });
