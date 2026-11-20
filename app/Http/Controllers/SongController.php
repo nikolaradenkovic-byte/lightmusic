@@ -35,16 +35,6 @@ class SongController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        Gate::authorize('create', Song::class);
-
-        return view('songs.create');
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(StoreSongRequest $request, CreateSong $action)
@@ -67,17 +57,6 @@ class SongController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Song $song)
-    {
-        Gate::authorize('update', $song);
-
-        return view('songs.edit', [
-            'song' => $song,
-        ]);
-    }
 
     /**
      * Update the specified resource in storage.

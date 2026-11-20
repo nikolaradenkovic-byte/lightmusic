@@ -10,6 +10,8 @@ class Genre extends Model
 {
     use HasUuids;
 
+    public $timestamps = false;
+
     public function songs(): BelongsToMany
     {
         return $this->belongsToMany(Song::class)

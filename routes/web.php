@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\SessionsController;
+use App\Http\Controllers\GenreController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SongController;
 use Illuminate\Support\Facades\Gate;
@@ -14,15 +15,13 @@ Route::redirect('/', '/songs');
 
 Route::middleware('auth')->group(function () {
     Route::get('/songs', [SongController::class, 'index'])->name('song.index');
-    Route::get('/songs/create', [SongController::class, 'create']);
     Route::get('/songs/inactive', [SongController::class, 'inactive']);
     Route::post('/songs', [SongController::class, 'store'])->name('song.store');
     Route::get('/songs/{song}', [SongController::class, 'show'])->name('song.show');
-    Route::get('/songs/{song}/edit', [SongController::class, 'edit']);
     Route::patch('/songs/{song}', [SongController::class, 'update'])->name('song.update');
     Route::delete('/songs/{song}', [SongController::class, 'destroy'])->name('song.destroy');
-    Route::get('/songs/{song}/stream', [SongController::class, 'stream']);
-    Route::get('/songs/{song}/icon', [SongController::class, 'icon']);
+    Route::get('/songs/{song}/stream', [SongController::class, 'stream'])->name('song.stream');
+    Route::get('/songs/{song}/icon', [SongController::class, 'icon'])->name('song.icon');
     Route::patch('/songs/{song}/restore', [SongController::class, 'restore']);
 
     Route::get('/profile/{user}/icon', [ProfileController::class, 'icon'])->name('profile.icon');
@@ -46,4 +45,10 @@ Route::get('/admin', function (): string {
     Gate::authorize('view-admin');
 
     return 'Private Admin ONLY area';
+});
+
+Route::middleware(['auth', 'can:view-admin'])->group(function () {
+    Route::get('/genres', [GenreController::class, 'index'])->name('genre.index');
+    Route::post('/genres', [GenreController::class, 'store'])->name('genre.store');
+    Route::delete('/genres/{genre}', [GenreController::class, 'destroy'])->name('genre.destroy');
 });
