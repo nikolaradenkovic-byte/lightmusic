@@ -40,14 +40,18 @@
                     @endforeach
                 @endif
                 <div class="text-muted-foreground text-sm">{{ $song->created_at->diffForHumans() }}</div>
-            </div>
-
-            <x-card class="mt-6">
+                <div class="flex items-center justify-start">
+                    <form method="POST" action="{{ route('song.like', $song) }}" id="likeSong">
+                        @csrf
+                        <button type="submit" role="checkbox" class="size-5 flex items-center justify-center rounded-lg text-primary-foreground {{ $song->favorites->contains(Auth::user()) ? 'bg-primary' : 'border border-primary' }}">&check;</button>
+                    </form>
+                </div>
+                <div class="text-muted-foreground text-sm">{{ $song->like_count }} Likes</div>
                 @foreach ($song->users as $user)
-                    <div class="text-foreground max-w-none cursor-pointer">{{ $user->username }}</div>
+                    <div class="text-muted-foreground text-sm">{{ $user->username }}</div>
                 @endforeach
-                <div class="text-foreground max-w-none cursor-pointer">{{ floor($song->duration / 60) }}:{{ sprintf('%02d', $song->duration % 60) }}</div>
-            </x-card>
+                <div class="text-muted-foreground text-sm">{{ floor($song->duration / 60) }}:{{ sprintf('%02d', $song->duration % 60) }}</div>
+            </div>
 
             @if($song->lyrics->count())
             <div>
@@ -68,7 +72,6 @@
                     @csrf
 
                     <x-form.field type="textarea" name="comment" label="Comment" />
-                    <x-form.error name="comment" />
 
                     <div class="space-y-2">
                         <label for="attachment" class="label">Featured Icon</label>
@@ -79,7 +82,7 @@
                     <button type="submit" class="btn mt-2 h-10 w-full" data-test="comment-button">Post Comment</button>
                 </form>
             <div class="grid md:grid-cols-1 gap-6">
-                @forelse ($song->comments as $comment)
+                @forelse ($song->comments->sortByDesc('created_at') as $comment)
                     <x-card is="div" class="space-y-2">
                         <div class="flex items-center justify-start">
                             <x-song.status-label>{{ $comment->user->username }}</x-song.status-label>

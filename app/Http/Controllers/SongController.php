@@ -57,6 +57,19 @@ class SongController extends Controller
         ]);
     }
 
+    public function like(Song $song)
+    {
+        $result = $song->favorites()->toggle(Auth::id());
+
+        if(count($result['detached']) > 0) {
+            $song->decrement('like_count');
+        } elseif(count($result['attached']) > 0) {
+            $song->increment('like_count');
+        }
+
+        return back();
+    }
+
 
     /**
      * Update the specified resource in storage.
