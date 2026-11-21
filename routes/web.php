@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\SessionsController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\GenreController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SongController;
@@ -23,6 +24,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/songs/{song}/stream', [SongController::class, 'stream'])->name('song.stream');
     Route::get('/songs/{song}/icon', [SongController::class, 'icon'])->name('song.icon');
     Route::patch('/songs/{song}/restore', [SongController::class, 'restore']);
+
+    Route::post('/songs/{song}/comments', [CommentController::class, 'store'])->name('comment.store');
+    Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comment.destroy');
+    Route::get('/comments/{comment}/attachment', [CommentController::class, 'attachment'])->name('comment.attachment');
 
     Route::get('/profile/{user}/icon', [ProfileController::class, 'icon'])->name('profile.icon');
     Route::delete('/profile/{user}/icon', [ProfileController::class, 'removeicon'])->name('profile.removeicon');

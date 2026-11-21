@@ -62,6 +62,53 @@
             </div>
             @endif
         </div>
+        <div class="mt-10 text-muted-foreground">
+            <h1>Add a comment</h1>
+                <form action="{{ route('comment.store', $song) }}" method="POST" class="mt-10 space-y-4 mb-10" enctype="multipart/form-data">
+                    @csrf
+
+                    <x-form.field type="textarea" name="comment" label="Comment" />
+                    <x-form.error name="comment" />
+
+                    <div class="space-y-2">
+                        <label for="attachment" class="label">Featured Icon</label>
+                        <input type="file" name="attachment" accept=".webp">
+                        <x-form.error name="attachment" />
+                    </div>
+
+                    <button type="submit" class="btn mt-2 h-10 w-full" data-test="comment-button">Post Comment</button>
+                </form>
+            <div class="grid md:grid-cols-1 gap-6">
+                @forelse ($song->comments as $comment)
+                    <x-card is="div" class="space-y-2">
+                        <div class="flex items-center justify-start">
+                            <x-song.status-label>{{ $comment->user->username }}</x-song.status-label>
+                            <x-song.status-label>{{ $comment->created_at->diffForHumans() }}</x-song.status-label>
+                        </div>
+                        <div class="text-foreground max-w-none cursor-pointer">{{ $comment->comment }}</div>
+                        @if($comment->attachment_mime_type)
+                            <div class="space-y-2">
+                                <img src="{{ route('comment.attachment', $comment) }}" alt="{{ $comment->user->username }}"
+                                    class="w-half object-cover rounded-lg">
+                            </div>
+                        @endif
+                        @can('delete', $comment)
+                        <div class="flex items-center justify-end">
+                            <form action="{{ route('comment.destroy', $comment) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-outlined text-red-500">Delete Comment</button>
+                            </form>
+                        </div>
+                        @endcan
+                    </x-card>
+                @empty
+                    <x-card>
+                        <p>No comments at this time.</p>
+                    </x-card>
+                @endforelse
+            </div>
+        </div>
 
         <x-song.modal :song="$song" :genres="$genres"/>
 
