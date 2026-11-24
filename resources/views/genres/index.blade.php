@@ -4,7 +4,7 @@
             <h1 class="text-3xl font-bold">Genres</h1>
             <p class="text-muted-foreground text-sm mt-2">Create genres.</p>
             <x-card x-data @click="$dispatch('open-modal', 'create-genre')" is="button" type="button"
-                data-test="create-song-button" class="mt-10 cursor-pointer h-32 w-full text-left">
+                data-test="create-genre-button" class="mt-10 cursor-pointer h-32 w-full text-left">
                 <p>Add a new genre.</p>
             </x-card>
         </header>

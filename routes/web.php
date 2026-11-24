@@ -6,6 +6,9 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\SessionsController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\GenreController;
+use App\Http\Controllers\PlaylistController;
+use App\Http\Controllers\PlaylistSongController;
+use App\Http\Controllers\PlaylistUserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SongController;
 use Illuminate\Support\Facades\Gate;
@@ -35,6 +38,23 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile/{user}/artist', [ProfileController::class, 'artist'])->name('profile.artist');
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile/edit', [ProfileController::class, 'update'])->name('profile.update');
+
+    Route::get('/playlists', [PlaylistController::class, 'index'])->name('playlist.index');
+    Route::get('/playlists/{playlist}', [PlaylistController::class, 'show'])->name('playlist.show');
+    Route::get('/playlists/{playlist}/edit', [PlaylistController::class, 'edit'])->name('playlist.edit');
+    Route::get('/playlists/{playlist}/icon', [PlaylistController::class, 'icon'])->name('playlist.icon');
+    Route::patch('/playlists/{playlist}', [PlaylistController::class, 'update'])->name('playlist.update');
+    Route::post('/playlists', [PlaylistController::class, 'store'])->name('playlist.store');
+    Route::delete('/playlists/{playlist}', [PlaylistController::class, 'destroy'])->name('playlist.destroy');
+    Route::delete('/playlists/{playlist}/removeIcon', [PlaylistController::class, 'removeIcon'])->name('playlist.removeIcon');
+
+    Route::post('/playlists/{playlist}/songs', [PlaylistSongController::class, 'store'])->name('playlist.song.store');
+    Route::patch('/playlists/{playlist}/songs/reorder', [PlaylistSongController::class, 'reorder'])->name('playlist.song.reorder');
+    Route::delete('/playlists/{playlist}/songs/{song}', [PlaylistSongController::class, 'destroy'])->scopeBindings()->name('playlist.song.destroy');
+
+    Route::post('/playlists/{playlist}/users', [PlaylistUserController::class, 'store'])->name('playlist.user.store');
+    Route::delete('/playlists/{playlist}/users/{user}', [PlaylistUserController::class, 'destroy'])->scopeBindings()->name('playlist.user.destroy');
+
 
     Route::delete('/logout', [SessionsController::class, 'destroy']);
 });

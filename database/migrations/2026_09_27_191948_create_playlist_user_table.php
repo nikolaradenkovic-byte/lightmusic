@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('playlist_user', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->foreignUuid('user_id')->constrained();
-            $table->foreignUuid('playlist_id')->constrained();
+            $table->foreignUuid('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignUuid('playlist_id')->constrained()->cascadeOnDelete();
             $table->unique(['playlist_id', 'user_id']);
             $table->timestamps();
         });
