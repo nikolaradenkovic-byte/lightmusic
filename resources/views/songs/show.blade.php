@@ -51,6 +51,27 @@
                     <div class="text-muted-foreground text-sm">{{ $user->username }}</div>
                 @endforeach
                 <div class="text-muted-foreground text-sm">{{ floor($song->duration / 60) }}:{{ sprintf('%02d', $song->duration % 60) }}</div>
+                <form method="POST" action="" x-data>
+                    @csrf
+                    <input type="hidden" name="song_id" value="{{ $song->id }}">
+
+                    <select
+                        id="playlists"
+                        @change="
+                            if ($event.target.value) {
+                                const form = $el.closest('form');
+                                form.action = `/playlists/${$event.target.value}/songs`;
+                                form.submit();
+                            }
+                        "
+                        class="input inline-block"
+                    >
+                        <option value="" selected disabled>Add to playlist</option>
+                        @foreach ($playlists as $playlist)
+                            <option value="{{ $playlist->id }}">{{ $playlist->name }}</option>
+                        @endforeach
+                    </select>
+                </form>
             </div>
 
             @if($song->lyrics->count())
