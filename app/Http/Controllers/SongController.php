@@ -55,6 +55,7 @@ class SongController extends Controller
             'song' => $song,
             'genres' => Genre::orderBy('name')->get(),
             'playlists' => Auth::user()->playlists,
+            'albums' => Auth::user()->albums,
         ]);
     }
 

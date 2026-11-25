@@ -72,6 +72,27 @@
                         @endforeach
                     </select>
                 </form>
+                <form method="POST" action="" x-data>
+                    @csrf
+                    <input type="hidden" name="song_id" value="{{ $song->id }}">
+
+                    <select
+                        id="albums"
+                        @change="
+                            if ($event.target.value) {
+                                const form = $el.closest('form');
+                                form.action = `/albums/${$event.target.value}/songs`;
+                                form.submit();
+                            }
+                        "
+                        class="input inline-block"
+                    >
+                        <option value="" selected disabled>Add to album</option>
+                        @foreach ($albums as $album)
+                            <option value="{{ $album->id }}">{{ $album->name }}</option>
+                        @endforeach
+                    </select>
+                </form>
             </div>
 
             @if($song->lyrics->count())

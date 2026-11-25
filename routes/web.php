@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\AlbumController;
+use App\Http\Controllers\AlbumSongController;
+use App\Http\Controllers\AlbumUserController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\SessionsController;
 use App\Http\Controllers\CommentController;
@@ -49,11 +52,27 @@ Route::middleware('auth')->group(function () {
     Route::delete('/playlists/{playlist}/removeIcon', [PlaylistController::class, 'removeIcon'])->name('playlist.removeIcon');
 
     Route::post('/playlists/{playlist}/songs', [PlaylistSongController::class, 'store'])->name('playlist.song.store');
-    Route::patch('/playlists/{playlist}/songs/reorder', [PlaylistSongController::class, 'reorder'])->name('playlist.song.reorder');
+    Route::patch('/playlists/{playlist}/songs/{song}/reorder', [PlaylistSongController::class, 'reorder'])->name('playlist.song.reorder');
     Route::delete('/playlists/{playlist}/songs/{song}', [PlaylistSongController::class, 'destroy'])->scopeBindings()->name('playlist.song.destroy');
 
     Route::post('/playlists/{playlist}/users', [PlaylistUserController::class, 'store'])->name('playlist.user.store');
     Route::delete('/playlists/{playlist}/users/{user}', [PlaylistUserController::class, 'destroy'])->scopeBindings()->name('playlist.user.destroy');
+
+    Route::get('/albums', [AlbumController::class, 'index'])->name('album.index');
+    Route::get('/albums/{album}', [AlbumController::class, 'show'])->name('album.show');
+    Route::get('/albums/{album}/edit', [AlbumController::class, 'edit'])->name('album.edit');
+    Route::get('/albums/{album}/icon', [AlbumController::class, 'icon'])->name('album.icon');
+    Route::patch('/albus/{album}', [AlbumController::class, 'update'])->name('album.update');
+    Route::post('/albums', [AlbumController::class, 'store'])->name('album.store');
+    Route::delete('/albums/{album}', [AlbumController::class, 'destroy'])->name('album.destroy');
+    Route::delete('/albums/{album}/removeIcon', [AlbumController::class, 'removeIcon'])->name('album.removeIcon');
+
+    Route::post('/albums/{album}/songs', [AlbumSongController::class, 'store'])->name('album.song.store');
+    Route::patch('/albums/{album}/songs/{song}/reorder', [AlbumSongController::class, 'reorder'])->name('album.song.reorder');
+    Route::delete('/albums/{album}/songs/{song}', [AlbumSongController::class, 'destroy'])->scopeBindings()->name('album.song.destroy');
+
+    Route::post('/albums/{album}/users', [AlbumUserController::class, 'store'])->name('album.user.store');
+    Route::delete('/albums/{album}/users/{user}', [AlbumUserController::class, 'destroy'])->scopeBindings()->name('album.user.destroy');
 
 
     Route::delete('/logout', [SessionsController::class, 'destroy']);

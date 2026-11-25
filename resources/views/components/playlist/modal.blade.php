@@ -18,8 +18,8 @@
                     />
 
                     <div class="space-y-2">
-                        <label for="icon" class="label">Featured Image</label>
                         @if ($playlist->icon_mime_type)
+                            <label for="icon" class="label">Featured Image</label>
                             <div class="space-y-2">
                             <div>
                                 <img src="/playlists/{{ $playlist->id }}/icon" alt=""
@@ -37,6 +37,7 @@
                     </div>
                 </div>
             </form>
+
             @if($playlist->exists)
                 <form action="{{ route('playlist.removeIcon', $playlist) }}" method="POST" id="deleteImage" type="hidden">
                     @csrf
