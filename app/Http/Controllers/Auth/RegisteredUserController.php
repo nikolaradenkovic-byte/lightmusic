@@ -32,6 +32,6 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        return redirect('/songs')->with('success', 'Registration complete!');
+        return redirect('/genres/favorites')->with('success', 'Registration complete!');
     }
 }

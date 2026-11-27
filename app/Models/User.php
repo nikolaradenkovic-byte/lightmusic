@@ -74,6 +74,11 @@ class User extends Authenticatable
             ->withTimestamps();
     }
 
+    public function favoriteGenres(): BelongsToMany
+    {
+        return $this->belongsToMany(Genre::class)->using(GenreUser::class)->withTimestamps();
+    }
+
     public function isAdmin(): bool
     {
         return $this->is_admin === true;

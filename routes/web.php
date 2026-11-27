@@ -74,6 +74,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/albums/{album}/users', [AlbumUserController::class, 'store'])->name('album.user.store');
     Route::delete('/albums/{album}/users/{user}', [AlbumUserController::class, 'destroy'])->scopeBindings()->name('album.user.destroy');
 
+    Route::get('/genres/favorite', [GenreController::class, 'favorite'])->name('genres.favorite');
+    Route::post('/genres/favorite/{genre}', [GenreController::class, 'updateFavorite'])->name('genres.favorite.update');
 
     Route::delete('/logout', [SessionsController::class, 'destroy']);
 });

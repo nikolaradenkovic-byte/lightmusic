@@ -18,4 +18,10 @@ class Genre extends Model
             ->using(GenreSong::class)
             ->withTimestamps();
     }
+
+    public function users(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class)->using(GenreUser::class)->withTimestamps();
+    }
+
 }
