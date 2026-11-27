@@ -16,8 +16,8 @@ return new class extends Migration
             $table->text('comment');
             $table->binary('attachment')->nullable();
             $table->string('attachment_mime_type', 100)->nullable();
-            $table->foreignUuid('user_id')->constrained();
-            $table->foreignUuid('song_id')->constrained();
+            $table->foreignUuid('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignUuid('song_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
             $table->index(['song_id', 'created_at']);
         });

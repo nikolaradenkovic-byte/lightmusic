@@ -79,6 +79,14 @@ class User extends Authenticatable
         return $this->belongsToMany(Genre::class)->using(GenreUser::class)->withTimestamps();
     }
 
+    public function following() {
+        return $this->belongsToMany(User::class, 'followers', 'follower_id', 'following_id')->using(Follower::class)->withTimestamps();
+    }
+
+    public function followers() {
+        return $this->belongsToMany(User::class, 'followers', 'following_id', 'follower_id')->using(Follower::class)->withTimestamps();
+    }
+
     public function isAdmin(): bool
     {
         return $this->is_admin === true;

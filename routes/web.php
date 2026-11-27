@@ -14,6 +14,7 @@ use App\Http\Controllers\PlaylistSongController;
 use App\Http\Controllers\PlaylistUserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SongController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 
@@ -76,6 +77,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/genres/favorite', [GenreController::class, 'favorite'])->name('genres.favorite');
     Route::post('/genres/favorite/{genre}', [GenreController::class, 'updateFavorite'])->name('genres.favorite.update');
+
+    Route::get('/artists/{user}', [UserController::class, 'show'])->name('artist.show');
+    Route::post('/artists/{user}/follow', [UserController::class, 'follow'])->name('artist.follow');
 
     Route::delete('/logout', [SessionsController::class, 'destroy']);
 });
