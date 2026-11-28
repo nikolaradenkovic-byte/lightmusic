@@ -48,7 +48,8 @@
                             <div>{{ floor($song->duration / 60) }}:{{ sprintf('%02d', $song->duration % 60) }}</div>
                             <div>
                                 {{ $song->created_at->diffForHumans() }}
-                                <button class="btn ml-5" @click="$dispatch('play-song', { url: @js(route('song.stream', $song)) });">Play</button>
+                                <button class="btn btn-outlined ml-5" @click="$dispatch('add-to-queue', { src: @js(route('song.stream', $song)), title: @js($song->title)});">Queue Song</button>
+                                <button class="btn ml-5" @click="$dispatch('play-song', { src: @js(route('song.stream', $song)), title: @js($song->title)});">Play</button>
                                 </div>
                         </div>
                     </x-card>
