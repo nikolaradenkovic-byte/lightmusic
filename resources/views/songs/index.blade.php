@@ -22,16 +22,18 @@
         </div>
 
         <div class="mt-10 text-muted-foreground">
-            <div class="grid md:grid-cols-2 gap-6">
+            <div class="grid md:grid-cols-2 gap-6" x-data="{}">
                 @forelse ($songs as $song)
-                    <x-card href="{{ route('song.show', $song) }}">
+                    <x-card is="div">
                         @if ($song->id)
                             <div class="mb-4 -mx-4 -mt-4 rounded-t-lg overflow-hidden">
                                 <img src="/songs/{{ $song->id }}/icon" alt=""
                                     class="w-full aspect-video object-cover">
                             </div>
                         @endif
-                        <h3 class="text-foreground text-lg">{{ $song->title }}</h3>
+                        <a href="{{ route('song.show', $song) }}" wire:navigate>
+                            <h3 class="text-foreground text-lg">{{ $song->title }}</h3>
+                        </a>
                         <div class="mt-1">
                             <x-song.status-label active="{{ $song->is_active }}">
                                 {{ $song->is_active ? 'Public' : 'Private' }}
@@ -44,7 +46,10 @@
                         </div>
                         <div class="mt-4 flex items-center justify-between line-clamp-3">
                             <div>{{ floor($song->duration / 60) }}:{{ sprintf('%02d', $song->duration % 60) }}</div>
-                            <div>{{ $song->created_at->diffForHumans() }}</div>
+                            <div>
+                                {{ $song->created_at->diffForHumans() }}
+                                <button class="btn ml-5" @click="$dispatch('play-song', { url: @js(route('song.stream', $song)) });">Play</button>
+                                </div>
                         </div>
                     </x-card>
                 @empty

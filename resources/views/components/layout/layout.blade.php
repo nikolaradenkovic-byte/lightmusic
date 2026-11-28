@@ -15,8 +15,15 @@
 
     <body class="bg-background text-foreground">
         <x-layout.nav />
-        <main class="max-w-7xl mx-auto px-6">
+        <main class="max-w-7xl mx-auto px-6 pb-20">
             {{ $slot }}
+            @persist('music-player')
+                <div x-data="{}" @play-song.window="let audio = document.getElementById('globalAudioPlayer');
+                                                    audio.src = $event.detail.url;
+                                                    audio.play();">
+                    <audio id="globalAudioPlayer" controls></audio>
+                </div>
+            @endpersist
         </main>
 
         @session('success')

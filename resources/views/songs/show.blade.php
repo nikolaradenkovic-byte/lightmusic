@@ -1,7 +1,7 @@
 <x-layout>
     <div class="py-8 max-w-4xl mx-auto">
         <div class="flex justify-between items-center">
-            <a href="{{ route('song.index') }}" class="flex items-center gap-x-2 text-sm font-medium">
+            <a href="{{ route('song.index') }}" wire:navigate class="flex items-center gap-x-2 text-sm font-medium">
                 <x-icons.arrow-back />
                 Back to Songs</a>
             <div class="gap-x-3 flex items-center text-sm font-medium">
@@ -12,7 +12,7 @@
                     @click="$dispatch('open-modal', 'edit-song')">
                     <x-icons.external />
 
-                    Edit Idea
+                    Edit Song
                 </button>
                 <form method="POST" action="{{ route('song.destroy', $song) }}">
                     @csrf
