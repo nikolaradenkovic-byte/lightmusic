@@ -72,6 +72,19 @@ class SongController extends Controller
         return back();
     }
 
+    public function history(Song $song)
+    {
+        $userId = Auth::id();
+        $result = $song->history()->syncWithoutDetaching([
+            $userId => ['created_at' => now()],
+            ]);
+
+        if (count($result['attached']) > 0) {
+            $song->increment('view_count');
+        }
+
+        return back();
+    }
 
     /**
      * Update the specified resource in storage.

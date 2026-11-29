@@ -11,7 +11,7 @@
         <div class="mt-10 text-muted-foreground">
             <div class="grid md:grid-cols-2 gap-6">
                 @forelse ($playlists as $playlist)
-                    <x-card href="{{ route('playlist.show', $playlist) }}">
+                    <x-card href="{{ route('playlist.show', $playlist) }}" wire:navigate>
                         @if ($playlist->icon_mime_type)
                             <div class="mb-4 -mx-4 -mt-4 rounded-t-lg overflow-hidden">
                                 <img src="/playlists/{{ $playlist->id }}/icon" alt=""

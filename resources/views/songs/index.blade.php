@@ -11,13 +11,13 @@
 
         <div>
             <a href="/songs"
-                class="btn {{ request()->has('is_active') ? (request('is_active') != 'false' && request('is_active') != 'true' ? '' : 'btn-outlined') : '' }}">All
+                class="btn {{ request()->has('is_active') ? (request('is_active') != 'false' && request('is_active') != 'true' ? '' : 'btn-outlined') : '' }}" wire:navigate>All
                 <span class="text-xs pl-3">{{ $statusCounts->get('all') }}</span></a>
             <a href="/songs?is_active=false"
-                class="btn {{ request('is_active') === 'false' ? '' : 'btn-outlined' }}">Private <span
+                class="btn {{ request('is_active') === 'false' ? '' : 'btn-outlined' }}" wire:navigate>Private <span
                     class="text-xs pl-3">{{ $statusCounts->get('0') }}</span></a>
             <a href="/songs?is_active=true"
-                class="btn {{ request('is_active') === 'true' ? '' : 'btn-outlined' }}">Public <span
+                class="btn {{ request('is_active') === 'true' ? '' : 'btn-outlined' }}" wire:navigate>Public <span
                     class="text-xs pl-3">{{ $statusCounts->get('1') }}</span></a>
         </div>
 
@@ -48,8 +48,8 @@
                             <div>{{ floor($song->duration / 60) }}:{{ sprintf('%02d', $song->duration % 60) }}</div>
                             <div>
                                 {{ $song->created_at->diffForHumans() }}
-                                <button class="btn btn-outlined ml-5" @click="$dispatch('add-to-queue', { src: @js(route('song.stream', $song)), title: @js($song->title)});">Queue Song</button>
-                                <button class="btn ml-5" @click="$dispatch('play-song', { src: @js(route('song.stream', $song)), title: @js($song->title)});">Play</button>
+                                <button class="btn btn-outlined ml-5" @click="$dispatch('add-to-queue', { src: @js(route('song.stream', $song)), title: @js($song->title), id: @js($song->id)});">Queue Song</button>
+                                <button class="btn ml-5" @click="$dispatch('play-song', { src: @js(route('song.stream', $song)), title: @js($song->title), id: @js($song->id)});">Play</button>
                                 </div>
                         </div>
                     </x-card>

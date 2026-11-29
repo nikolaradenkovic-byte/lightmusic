@@ -48,7 +48,9 @@
                 </div>
                 <div class="text-muted-foreground text-sm">{{ $song->like_count }} Likes</div>
                 @foreach ($song->users as $user)
-                    <div class="text-muted-foreground text-sm">{{ $user->username }}</div>
+                    <a href="{{ route('artist.show', $user) }}" wire:navigate>
+                        <div class="text-muted-foreground text-sm">{{ $user->username }}</div>
+                    </a>
                 @endforeach
                 <div class="text-muted-foreground text-sm">{{ floor($song->duration / 60) }}:{{ sprintf('%02d', $song->duration % 60) }}</div>
                 <form method="POST" action="" x-data>

@@ -32,6 +32,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/songs/{song}/icon', [SongController::class, 'icon'])->name('song.icon');
     Route::patch('/songs/{song}/restore', [SongController::class, 'restore']);
     Route::post('/songs/{song}/like', [SongController::class, 'like'])->name('song.like');
+    Route::post('/songs/{song}/history', [SongController::class, 'history'])->name('song.history');
 
     Route::post('/songs/{song}/comments', [CommentController::class, 'store'])->name('comment.store');
     Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comment.destroy');
