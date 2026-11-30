@@ -21,7 +21,6 @@ class UpdateAlbum
             $data['icon_mime_type'] = $icon->getMimeType();
         }
 
-
         DB::transaction(function () use ($album, $data) {
             $album->update($data);
         });

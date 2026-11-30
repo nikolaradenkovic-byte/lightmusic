@@ -8,7 +8,6 @@ use Illuminate\Auth\Access\Response;
 
 class CommentPolicy
 {
-
     /**
      * Determine whether the user can delete the model.
      */

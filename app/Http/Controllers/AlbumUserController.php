@@ -28,9 +28,11 @@ class AlbumUserController extends Controller
         return back()->with('success', "Added {$user->username} to {$album->name}.");
     }
 
-    public function destroy(Album $album, User $user) {
-        if($user->id == Auth::id())
-            return back()->with('success', "You cant remove yourself");
+    public function destroy(Album $album, User $user)
+    {
+        if ($user->id == Auth::id()) {
+            return back()->with('success', 'You cant remove yourself');
+        }
 
         $album->users()->detach($user->id);
 

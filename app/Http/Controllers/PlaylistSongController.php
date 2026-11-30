@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Models\Playlist;
@@ -8,7 +10,8 @@ use Illuminate\Http\Request;
 
 class PlaylistSongController extends Controller
 {
-    public function store(Request $request, Playlist $playlist) {
+    public function store(Request $request, Playlist $playlist)
+    {
         $validated = $request->validate([
             'song_id' => ['required', 'uuid', 'exists:songs,id'],
         ]);
@@ -25,10 +28,11 @@ class PlaylistSongController extends Controller
             'position' => $nextPosition,
         ]);
 
-        return back()->with('success', "Added to playlist.");
+        return back()->with('success', 'Added to playlist.');
     }
 
-    public function destroy(Request $request, Playlist $playlist, Song $song) {
+    public function destroy(Request $request, Playlist $playlist, Song $song)
+    {
         $playlist->songs()->detach($song->id);
 
         $remainingIds = $playlist->songs()->get();
@@ -42,7 +46,8 @@ class PlaylistSongController extends Controller
         return back()->with('success', "Removed song from {$playlist->name}.");
     }
 
-    public function reorder(Request $request, Playlist $playlist, Song $song) {
+    public function reorder(Request $request, Playlist $playlist, Song $song)
+    {
         $validated = $request->validate([
             'direction' => ['required', 'in:up,down'],
         ]);

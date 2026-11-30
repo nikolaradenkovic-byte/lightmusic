@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Models\Album;
@@ -8,7 +10,8 @@ use Illuminate\Http\Request;
 
 class AlbumSongController extends Controller
 {
-    public function store(Request $request, Album $album) {
+    public function store(Request $request, Album $album)
+    {
         $validated = $request->validate([
             'song_id' => ['required', 'uuid', 'exists:songs,id'],
         ]);
@@ -25,10 +28,11 @@ class AlbumSongController extends Controller
             'position' => $nextPosition,
         ]);
 
-        return back()->with('success', "Added to album.");
+        return back()->with('success', 'Added to album.');
     }
 
-    public function destroy(Request $request, Album $album, Song $song) {
+    public function destroy(Request $request, Album $album, Song $song)
+    {
         $album->songs()->detach($song->id);
 
         $remainingIds = $album->songs()->get();
@@ -42,7 +46,8 @@ class AlbumSongController extends Controller
         return back()->with('success', "Removed song from {$album->name}.");
     }
 
-    public function reorder(Request $request, Album $album, Song $song) {
+    public function reorder(Request $request, Album $album, Song $song)
+    {
         $validated = $request->validate([
             'direction' => ['required', 'in:up,down'],
         ]);

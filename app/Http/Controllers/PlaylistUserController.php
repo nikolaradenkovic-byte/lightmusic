@@ -28,13 +28,14 @@ class PlaylistUserController extends Controller
         return back()->with('success', "Added {$user->username} to {$playlist->name}.");
     }
 
-    public function destroy(Playlist $playlist, User $user) {
-        if($user->id == Auth::id())
-            return back()->with('success', "You cant remove yourself");
+    public function destroy(Playlist $playlist, User $user)
+    {
+        if ($user->id == Auth::id()) {
+            return back()->with('success', 'You cant remove yourself');
+        }
 
         $playlist->users()->detach($user->id);
 
         return back()->with('success', "Removed song from {$playlist->name}.");
     }
-
 }

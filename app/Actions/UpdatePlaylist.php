@@ -21,7 +21,6 @@ class UpdatePlaylist
             $data['icon_mime_type'] = $icon->getMimeType();
         }
 
-
         DB::transaction(function () use ($playlist, $data) {
             $playlist->update($data);
         });

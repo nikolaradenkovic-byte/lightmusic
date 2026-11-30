@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\DB;
 
 class AlbumController extends Controller
 {
-    public function index() {
+    public function index()
+    {
         $albums = Auth::user()->albums;
 
         return view('albums.index', [
@@ -26,31 +27,36 @@ class AlbumController extends Controller
             ->header('Content-Disposition', 'inline');
     }
 
-    public function show(Album $album) {
+    public function show(Album $album)
+    {
         return view('albums.show', [
-            'album' => $album
+            'album' => $album,
         ]);
     }
 
-    public function update(UpdateAlbum $action, AlbumRequest $request, Album $album) {
+    public function update(UpdateAlbum $action, AlbumRequest $request, Album $album)
+    {
         $action->handle($request->safe()->all(), $album);
 
         return to_route('album.show', $album)->with('success', 'Album updated!');
     }
 
-    public function store(CreateAlbum $action, AlbumRequest $request) {
+    public function store(CreateAlbum $action, AlbumRequest $request)
+    {
         $action->handle($request->safe()->all());
 
         return to_route('album.index')->with('success', 'Album created!');
     }
 
-    public function destroy(Album $album) {
+    public function destroy(Album $album)
+    {
         $album->delete();
 
         return to_route('album.index')->with('success', 'Album deleted!');
     }
 
-    public function removeIcon(Album $album) {
+    public function removeIcon(Album $album)
+    {
         $album->update([
             'icon' => DB::raw('NULL'),
             'icon_mime_type' => null,
@@ -65,5 +71,4 @@ class AlbumController extends Controller
             'albums' => Album::latest()->get(),
         ]);
     }
-
 }

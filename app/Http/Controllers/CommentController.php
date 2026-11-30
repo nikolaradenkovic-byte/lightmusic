@@ -6,8 +6,8 @@ use App\Models\Comment;
 use App\Models\Song;
 use DB;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Auth;
 
 class CommentController extends Controller
 {
@@ -15,7 +15,7 @@ class CommentController extends Controller
     {
         $request->validate([
             'comment' => ['required', 'string', 'max:255'],
-            'attachment' => ['nullable', 'image', 'mimes:webp', 'max:1024']
+            'attachment' => ['nullable', 'image', 'mimes:webp', 'max:1024'],
         ]);
 
         $data = [
@@ -48,5 +48,4 @@ class CommentController extends Controller
             ->header('Content-Type', $comment->attachment_mime_type)
             ->header('Content-Disposition', 'inline');
     }
-
 }

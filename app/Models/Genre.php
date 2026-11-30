@@ -2,15 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\WithoutTimestamps;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+#[WithoutTimestamps]
 class Genre extends Model
 {
     use HasUuids;
-
-    public $timestamps = false;
 
     public function songs(): BelongsToMany
     {
@@ -23,5 +23,4 @@ class Genre extends Model
     {
         return $this->belongsToMany(User::class)->using(GenreUser::class)->withTimestamps();
     }
-
 }

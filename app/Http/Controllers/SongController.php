@@ -63,9 +63,9 @@ class SongController extends Controller
     {
         $result = $song->favorites()->toggle(Auth::id());
 
-        if(count($result['detached']) > 0) {
+        if (count($result['detached']) > 0) {
             $song->decrement('like_count');
-        } elseif(count($result['attached']) > 0) {
+        } elseif (count($result['attached']) > 0) {
             $song->increment('like_count');
         }
 
@@ -77,7 +77,7 @@ class SongController extends Controller
         $userId = Auth::id();
         $result = $song->history()->syncWithoutDetaching([
             $userId => ['created_at' => now()],
-            ]);
+        ]);
 
         if (count($result['attached']) > 0) {
             $song->increment('view_count');
@@ -157,29 +157,22 @@ class SongController extends Controller
 
             $score = 0;
 
-            if(in_array($song->id, $liked, true)) {
+            if (in_array($song->id, $liked, true)) {
                 $score -= 1;
             }
 
-            if(in_array($song->id, $history, true)) {
-                $score += 3;
+            if (in_array($song->id, $history, true)) {
+                $score -= 1;
             }
 
             foreach ($song->genres as $genre) {
-                if(in_array($genre->id, $genres, true)) {
-                    $score -= 1;
+                if (in_array($genre->id, $genres, true)) {
+                    $score += 2;
                 }
             }
 
             $scores[$song->id] = $score;
         }
-
-        $songIds = collect($scores)
-            ->sortDesc()
-            ->keys()
-            ->all();
-
-        $songsById = $songs->keyBy('id');
 
         $recommendedSongs = $songs
             ->sortByDesc(fn (Song $song) => $scores[$song->id] ?? 0)

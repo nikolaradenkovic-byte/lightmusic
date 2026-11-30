@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Auth;
 
 class GenreController extends Controller
 {
-
     public function index()
     {
         return view('genres.index', [
@@ -23,7 +22,7 @@ class GenreController extends Controller
             'description' => ['required', 'string', 'max:255'],
         ]);
 
-        Genre::create(['name'=>$request->name,'description'=>$request->description]);
+        Genre::create(['name' => $request->name, 'description' => $request->description]);
 
         return to_route('genre.index');
     }
@@ -48,5 +47,4 @@ class GenreController extends Controller
 
         return back();
     }
-
 }
