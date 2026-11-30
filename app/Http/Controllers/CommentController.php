@@ -8,6 +8,7 @@ use DB;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class CommentController extends Controller
 {
@@ -37,6 +38,8 @@ class CommentController extends Controller
 
     public function destroy(Comment $comment)
     {
+        Gate::authorize('update', Auth::user());
+
         $comment->delete();
 
         return back()->with('success', 'Comment has been deleted.');

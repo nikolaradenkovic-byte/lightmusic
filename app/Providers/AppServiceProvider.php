@@ -35,5 +35,13 @@ class AppServiceProvider extends ServiceProvider
 
             return $user->isAdmin() ? Response::allow() : Response::denyAsNotFound();
         });
+
+        Gate::define('view-artist', function (?User $user) {
+            if (! $user instanceof User) {
+                return Response::denyAsNotFound();
+            }
+
+            return $user->isArtist() ? Response::allow() : Response::denyAsNotFound();
+        });
     }
 }

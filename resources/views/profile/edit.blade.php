@@ -27,7 +27,9 @@
             </x-card>
 
             <x-form.field type="textarea" name="biography" label="Biography" :value="$user->biography" />
-
+            <a href="{{ route('artist.show', $user) }}" class="btn btn-outlined h-10 w-full text-center items-center" wire:navigate>Profile Page</a>
+            <a href="{{ route('genres.favorite') }}" class="btn btn-outlined h-10 w-full text-center items-center" wire:navigate>Favorite Genres</a>
+            <button data-test="logout-button" class="btn btn-outlined h-10 w-full" type="submit" form="logout">Log Out</button>
             <button type="submit" class="btn mt-2 h-10 w-full" data-test="register-button">Update Account</button>
         </form>
     </x-form.form>
@@ -42,4 +44,9 @@
         </form>
     @endif
 
+
+    <form action="/logout" method="POST" id="logout">
+        @csrf
+        @method("DELETE")
+    </form>
 </x-layout.layout>

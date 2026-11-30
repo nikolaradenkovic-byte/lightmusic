@@ -35,7 +35,7 @@ class SessionsController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended('/songs')->with('success', 'You are now logged in.');
+        return to_route('song.recommend')->with('success', 'You are now logged in.');
     }
 
     /**

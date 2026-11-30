@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Genre;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class GenreController extends Controller
 {
@@ -43,6 +44,8 @@ class GenreController extends Controller
 
     public function updateFavorite(Genre $genre)
     {
+        Gate::authorize('update', Auth::user());
+
         Auth::user()->favoriteGenres()->toggle($genre);
 
         return back();

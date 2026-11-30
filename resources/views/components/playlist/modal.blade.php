@@ -25,7 +25,7 @@
                                 <img src="/playlists/{{ $playlist->id }}/icon" alt=""
                                     class="w-full aspect-video object-cover rounded-lg">
                             </div>
-                            <button type="submit" class="btn-outlined w-full" form="deleteImage">Delete Image</button>
+                            <button type="submit" class="btn btn-outlined w-full" form="deleteImage">Delete Image</button>
                             </div>
                         @endif
                         <input type="file" name="icon" accept=".webp">

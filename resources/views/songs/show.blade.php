@@ -1,26 +1,30 @@
 <x-layout>
     <div class="py-8 max-w-4xl mx-auto">
         <div class="flex justify-between items-center">
-            <a href="{{ route('song.index') }}" wire:navigate class="flex items-center gap-x-2 text-sm font-medium">
+            <a href="{{ route('song.recommend') }}" wire:navigate class="flex items-center gap-x-2 text-sm font-medium">
                 <x-icons.arrow-back />
                 Back to Songs</a>
             <div class="gap-x-3 flex items-center text-sm font-medium">
-                <button
-                    x-data
-                    class="btn btn-outlined flex items-center gap-x-2"
-                    data-test="edit-song-button"
-                    @click="$dispatch('open-modal', 'edit-song')">
-                    <x-icons.external />
+                <a href="{{ route('song.stream', $song) }}" class="btn btn-outlined" download>Download</a>
+                <button class="btn btn-outlined" @click="$dispatch('add-to-queue', { src: @js(route('song.stream', $song)), title: @js($song->title), id: @js($song->id)});">Queue Song</button>
+                <button class="btn" @click="$dispatch('play-song', { src: @js(route('song.stream', $song)), title: @js($song->title), id: @js($song->id)});">Play</button>
+                @can('update', $song)
+                    <button
+                        x-data
+                        class="btn btn-outlined flex items-center gap-x-2"
+                        data-test="edit-song-button"
+                        @click="$dispatch('open-modal', 'edit-song')">
+                        <x-icons.external />
 
-                    Edit Song
-                </button>
-                <form method="POST" action="{{ route('song.destroy', $song) }}">
-                    @csrf
-                    @method('DELETE')
+                        Edit Song
+                    </button>
+                    <form method="POST" action="{{ route('song.destroy', $song) }}">
+                        @csrf
+                        @method('DELETE')
 
-                    <button class="btn btn-outlined text-red-500">Delete</button>
-                </form>
-
+                        <button class="btn btn-outlined text-red-500">Delete</button>
+                    </form>
+                @endcan
             </div>
         </div>
 
@@ -74,27 +78,29 @@
                         @endforeach
                     </select>
                 </form>
-                <form method="POST" action="" x-data>
-                    @csrf
-                    <input type="hidden" name="song_id" value="{{ $song->id }}">
+                @can('update', $song)
+                    <form method="POST" action="" x-data>
+                        @csrf
+                        <input type="hidden" name="song_id" value="{{ $song->id }}">
 
-                    <select
-                        id="albums"
-                        @change="
-                            if ($event.target.value) {
-                                const form = $el.closest('form');
-                                form.action = `/albums/${$event.target.value}/songs`;
-                                form.submit();
-                            }
-                        "
-                        class="input inline-block"
-                    >
-                        <option value="" selected disabled>Add to album</option>
-                        @foreach ($albums as $album)
-                            <option value="{{ $album->id }}">{{ $album->name }}</option>
-                        @endforeach
-                    </select>
-                </form>
+                        <select
+                            id="albums"
+                            @change="
+                                if ($event.target.value) {
+                                    const form = $el.closest('form');
+                                    form.action = `/albums/${$event.target.value}/songs`;
+                                    form.submit();
+                                }
+                            "
+                            class="input inline-block"
+                        >
+                            <option value="" selected disabled>Add to album</option>
+                            @foreach ($albums as $album)
+                                <option value="{{ $album->id }}">{{ $album->name }}</option>
+                            @endforeach
+                        </select>
+                    </form>
+                @endcan
             </div>
 
             @if($song->lyrics->count())

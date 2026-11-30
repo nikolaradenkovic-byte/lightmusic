@@ -6,11 +6,14 @@ use App\Models\Playlist;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class PlaylistUserController extends Controller
 {
     public function store(Request $request, Playlist $playlist)
     {
+        Gate::authorize('update', [$playlist, Auth::user()]);
+
         $validated = $request->validate([
             'username' => ['required', 'string', 'exists:users,username'],
         ]);
@@ -30,6 +33,8 @@ class PlaylistUserController extends Controller
 
     public function destroy(Playlist $playlist, User $user)
     {
+        Gate::authorize('update', [$playlist, Auth::user()]);
+
         if ($user->id == Auth::id()) {
             return back()->with('success', 'You cant remove yourself');
         }

@@ -105,21 +105,9 @@ class SongController extends Controller
     {
         Gate::authorize('update', $song);
 
-        $song->update(['is_active' => false]);
+        $song->delete();
 
         return to_route('song.index');
-    }
-
-    /**
-     *  Restore the specified resource from storage.
-     */
-    public function restore(Song $song)
-    {
-        Gate::authorize('update', $song);
-
-        $song->update(['is_active' => true]);
-
-        return redirect('/songs');
     }
 
     /**
@@ -180,6 +168,17 @@ class SongController extends Controller
 
         return view('songs.recommend', [
             'songs' => $recommendedSongs,
+        ]);
+    }
+
+    public function search(Request $request)
+    {
+        $query = $request->string('q')->trim();
+
+        $song = Song::search($query)->where('is_active', true)->get();
+
+        return view('songs.search', [
+            'songs' => $song,
         ]);
     }
 }

@@ -1,7 +1,7 @@
 <x-layout>
     <div class="py-8 max-w-4xl mx-auto">
         <div class="flex items-center justify-start">
-            <a href="{{ route('song.index') }}" class="flex items-center gap-x-2 text-sm font-medium" wire:navigate>
+            <a href="{{ route('song.recommend') }}" class="flex items-center gap-x-2 text-sm font-medium" wire:navigate>
                 <x-icons.arrow-back />
                 Back to Songs</a>
         </div>

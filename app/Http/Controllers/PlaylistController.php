@@ -8,6 +8,7 @@ use App\Http\Requests\PlaylistRequest;
 use App\Models\Playlist;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 
 class PlaylistController extends Controller
 {
@@ -36,6 +37,8 @@ class PlaylistController extends Controller
 
     public function update(UpdatePlaylist $action, PlaylistRequest $request, Playlist $playlist)
     {
+        Gate::authorize('update', [$playlist, Auth::user()]);
+
         $action->handle($request->safe()->all(), $playlist);
 
         return to_route('playlist.show', $playlist)->with('success', 'Playlist updated!');
@@ -50,6 +53,8 @@ class PlaylistController extends Controller
 
     public function destroy(Playlist $playlist)
     {
+        Gate::authorize('update', [$playlist, Auth::user()]);
+
         $playlist->delete();
 
         return to_route('playlist.index')->with('success', 'Playlist deleted!');
@@ -57,6 +62,8 @@ class PlaylistController extends Controller
 
     public function removeIcon(Playlist $playlist)
     {
+        Gate::authorize('update', [$playlist, Auth::user()]);
+
         $playlist->update([
             'icon' => DB::raw('NULL'),
             'icon_mime_type' => null,

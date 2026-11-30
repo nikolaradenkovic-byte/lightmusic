@@ -27,7 +27,7 @@
             </div>
 
             <div class="mt-5 flex items-center justify-end">
-                <a href="{{ route('song.index') }}" class="btn" wire:navigate>Continue</a>
+                <a href="{{ route('song.recommend') }}" class="btn" wire:navigate>Continue</a>
             </div>
         </div>
 

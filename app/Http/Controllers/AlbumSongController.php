@@ -7,11 +7,15 @@ namespace App\Http\Controllers;
 use App\Models\Album;
 use App\Models\Song;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class AlbumSongController extends Controller
 {
     public function store(Request $request, Album $album)
     {
+        Gate::authorize('update', [$album, Auth::user()]);
+
         $validated = $request->validate([
             'song_id' => ['required', 'uuid', 'exists:songs,id'],
         ]);
@@ -33,6 +37,8 @@ class AlbumSongController extends Controller
 
     public function destroy(Request $request, Album $album, Song $song)
     {
+        Gate::authorize('update', [$album, Auth::user()]);
+
         $album->songs()->detach($song->id);
 
         $remainingIds = $album->songs()->get();
@@ -48,6 +54,8 @@ class AlbumSongController extends Controller
 
     public function reorder(Request $request, Album $album, Song $song)
     {
+        Gate::authorize('update', [$album, Auth::user()]);
+
         $validated = $request->validate([
             'direction' => ['required', 'in:up,down'],
         ]);

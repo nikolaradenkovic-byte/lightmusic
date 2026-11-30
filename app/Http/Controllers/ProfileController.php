@@ -42,6 +42,8 @@ class ProfileController extends Controller
     {
         $user = Auth::user();
 
+        Gate::authorize('update', $user);
+
         $request->validate([
             'username' => ['required', 'string', 'min:2', 'max:32', 'lowercase', Rule::unique('users', 'username')->ignore($user->id)],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],

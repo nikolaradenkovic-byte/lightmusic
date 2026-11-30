@@ -6,11 +6,14 @@ use App\Models\Album;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class AlbumUserController extends Controller
 {
     public function store(Request $request, Album $album)
     {
+        Gate::authorize('update', [$album, Auth::user()]);
+
         $validated = $request->validate([
             'username' => ['required', 'string', 'exists:users,username'],
         ]);
@@ -30,6 +33,8 @@ class AlbumUserController extends Controller
 
     public function destroy(Album $album, User $user)
     {
+        Gate::authorize('update', [$album, Auth::user()]);
+
         if ($user->id == Auth::id()) {
             return back()->with('success', 'You cant remove yourself');
         }
