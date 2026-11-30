@@ -31,17 +31,17 @@
 
                     Users
                 </button>
+                @if ($playlistTracks->isNotEmpty())
+                    <button
+                        type="button"
+                        x-data
+                        @click="$dispatch('play-playlist', { tracks: @js($playlistTracks), startIndex: 0 })"
+                        class="btn btn-primary"
+                    >
+                        Play Album
+                    </button>
+                @endif
                 <div>
-                    @if ($playlistTracks->isNotEmpty())
-                        <button
-                            type="button"
-                            x-data
-                            @click="$dispatch('play-playlist', { tracks: @js($playlistTracks), startIndex: 0 })"
-                            class="btn btn-primary"
-                        >
-                            Play Album
-                        </button>
-                    @endif
                     <form method="POST" action="{{ route('album.destroy', $album) }}">
                         @csrf
                         @method('DELETE')

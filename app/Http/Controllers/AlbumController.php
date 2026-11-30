@@ -58,4 +58,12 @@ class AlbumController extends Controller
 
         return to_route('album.show', $album)->with('success', 'Removed Featured Image.');
     }
+
+    public function all()
+    {
+        return view('albums.all', [
+            'albums' => Album::latest()->get(),
+        ]);
+    }
+
 }

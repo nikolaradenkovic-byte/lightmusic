@@ -140,4 +140,53 @@ class SongController extends Controller
             ->header('Content-Type', $song->icon_mime_type)
             ->header('Content-Disposition', 'inline');
     }
+
+    public function recommend()
+    {
+        $user = Auth::user();
+
+        $genres = $user->favoriteGenres()->pluck('genres.id')->all();
+        $liked = $user->favorites()->pluck('songs.id')->all();
+        $history = $user->history()->pluck('songs.id')->all();
+
+        $songs = Song::where('is_active', true)->with('genres:id,name')->get();
+
+        $scores = [];
+
+        foreach ($songs as $song) {
+
+            $score = 0;
+
+            if(in_array($song->id, $liked, true)) {
+                $score -= 1;
+            }
+
+            if(in_array($song->id, $history, true)) {
+                $score += 3;
+            }
+
+            foreach ($song->genres as $genre) {
+                if(in_array($genre->id, $genres, true)) {
+                    $score -= 1;
+                }
+            }
+
+            $scores[$song->id] = $score;
+        }
+
+        $songIds = collect($scores)
+            ->sortDesc()
+            ->keys()
+            ->all();
+
+        $songsById = $songs->keyBy('id');
+
+        $recommendedSongs = $songs
+            ->sortByDesc(fn (Song $song) => $scores[$song->id] ?? 0)
+            ->values();
+
+        return view('songs.recommend', [
+            'songs' => $recommendedSongs,
+        ]);
+    }
 }

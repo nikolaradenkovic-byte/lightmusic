@@ -24,6 +24,7 @@ Route::redirect('/', '/songs');
 Route::middleware('auth')->group(function () {
     Route::get('/songs', [SongController::class, 'index'])->name('song.index');
     Route::get('/songs/inactive', [SongController::class, 'inactive']);
+    Route::get('/foryou', [SongController::class, 'recommend'])->name('song.recommend');
     Route::post('/songs', [SongController::class, 'store'])->name('song.store');
     Route::get('/songs/{song}', [SongController::class, 'show'])->name('song.show');
     Route::patch('/songs/{song}', [SongController::class, 'update'])->name('song.update');
@@ -61,6 +62,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/playlists/{playlist}/users/{user}', [PlaylistUserController::class, 'destroy'])->scopeBindings()->name('playlist.user.destroy');
 
     Route::get('/albums', [AlbumController::class, 'index'])->name('album.index');
+    Route::get('/albums/all', [AlbumController::class, 'all'])->name('album.all');
     Route::get('/albums/{album}', [AlbumController::class, 'show'])->name('album.show');
     Route::get('/albums/{album}/edit', [AlbumController::class, 'edit'])->name('album.edit');
     Route::get('/albums/{album}/icon', [AlbumController::class, 'icon'])->name('album.icon');
