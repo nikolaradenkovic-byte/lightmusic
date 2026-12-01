@@ -21,6 +21,8 @@ Route::get('/', fn () => view('welcome'));
 
 Route::middleware('auth')->group(function () {
     Route::get('/foryou', [SongController::class, 'recommend'])->name('song.recommend');
+    Route::get('/songs/history', [SongController::class, 'myhistory'])->name('song.myhistory');
+    Route::get('/songs/likes', [SongController::class, 'mylikes'])->name('song.mylikes');
     Route::get('/songs/search', [SongController::class, 'search'])->name('song.search');
     Route::get('/songs/{song}/stream', [SongController::class, 'stream'])->name('song.stream');
     Route::get('/songs/{song}/icon', [SongController::class, 'icon'])->name('song.icon');
@@ -58,6 +60,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/albums/{album}/icon', [AlbumController::class, 'icon'])->name('album.icon');
 
     Route::get('/genres/favorite', [GenreController::class, 'favorite'])->name('genres.favorite');
+    Route::get('/genres/{genre}/songs', [GenreController::class, 'songs'])->name('genre.songs');
     Route::post('/genres/favorite/{genre}', [GenreController::class, 'updateFavorite'])->name('genres.favorite.update');
 
     Route::get('/artists/{user}', [UserController::class, 'show'])->name('artist.show');

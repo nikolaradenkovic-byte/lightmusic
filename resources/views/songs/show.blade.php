@@ -40,7 +40,9 @@
                 <x-song.status-label :active="$song->is_active">{{ $song->is_active ? 'Public' : 'Private' }}</x-song.status-label>
                 @if($song->genres->count())
                     @foreach ($song->genres as $genre)
-                        <x-song.status-label genre="1" >{{ $genre->name }}</x-song.status-label>
+                        <a href="{{ route('genre.songs', $genre) }}">
+                            <x-song.status-label genre="1">{{ $genre->name }}</x-song.status-label>
+                        </a>
                     @endforeach
                 @endif
                 <div class="text-muted-foreground text-sm">{{ $song->created_at->diffForHumans() }}</div>

@@ -29,6 +29,8 @@
             <x-form.field type="textarea" name="biography" label="Biography" :value="$user->biography" />
             <a href="{{ route('artist.show', $user) }}" class="btn btn-outlined h-10 w-full text-center items-center" wire:navigate>Profile Page</a>
             <a href="{{ route('genres.favorite') }}" class="btn btn-outlined h-10 w-full text-center items-center" wire:navigate>Favorite Genres</a>
+            <a href="{{ route('song.mylikes') }}" class="btn btn-outlined h-10 w-full text-center items-center" wire:navigate>Favorite Songs</a>
+            <a href="{{ route('song.myhistory') }}" class="btn btn-outlined h-10 w-full text-center items-center" wire:navigate>Listening History</a>
             <button data-test="logout-button" class="btn btn-outlined h-10 w-full" type="submit" form="logout">Log Out</button>
             <button type="submit" class="btn mt-2 h-10 w-full" data-test="register-button">Update Account</button>
         </form>

@@ -23,7 +23,9 @@
                             </x-song.status-label>
                             @if ($song->genres->count())
                                 @foreach ($song->genres as $genre)
-                                    <x-song.status-label genre="1">{{ $genre->name }}</x-song.status-label>
+                                    <a href="{{ route('genre.songs', $genre) }}">
+                                        <x-song.status-label genre="1">{{ $genre->name }}</x-song.status-label>
+                                    </a>
                                 @endforeach
                             @endif
                             @foreach ($song->users as $user)

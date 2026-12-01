@@ -50,4 +50,11 @@ class GenreController extends Controller
 
         return back();
     }
+
+    public function songs(Genre $genre)
+    {
+        return view('genres.song', [
+            'genre' => $genre,
+        ]);
+    }
 }

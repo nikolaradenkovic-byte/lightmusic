@@ -175,10 +175,44 @@ class SongController extends Controller
     {
         $query = $request->string('q')->trim();
 
-        $song = Song::search($query)->where('is_active', true)->get();
+        $song = Song::search($query)->query(fn ($builder) => $builder->select([
+            'id',
+            'title',
+            'duration',
+            'is_active',
+            'created_at',
+        ]))->where('is_active', true)->get();
 
         return view('songs.search', [
             'songs' => $song,
+        ]);
+    }
+
+    public function mylikes()
+    {
+        $user = Auth::user();
+
+        $likedSongs = $user
+            ->favorites()
+            ->latest('favorites.created_at')
+            ->get();
+
+        return view('songs.like', [
+            'songs' => $likedSongs,
+        ]);
+    }
+
+    public function myhistory()
+    {
+        $user = Auth::user();
+
+        $history = $user
+            ->history()
+            ->latest('histories.created_at')
+            ->get();
+
+        return view('songs.history', [
+            'songs' => $history,
         ]);
     }
 }
