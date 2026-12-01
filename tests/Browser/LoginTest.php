@@ -9,7 +9,7 @@ it('logs in a user', function () {
         ->fill('username', $user->username)
         ->fill('password', 'jtitor123')
         ->click('@login-button')
-        ->assertPathIs('/songs');
+        ->assertPathIs('/foryou');
 
     $this->assertAuthenticated();
 
@@ -18,9 +18,13 @@ it('logs in a user', function () {
 it('logs out a user', function () {
     $user = User::factory()->create(['password' => 'jtitor123']);
 
-    $this->actingAs($user);
+    visit('/login')
+        ->fill('username', $user->username)
+        ->fill('password', 'jtitor123')
+        ->click('@login-button')
+        ->assertPathIs('/foryou');
 
-    visit('/songs')->click('@logout-button');
+    visit('/profile/edit')->click('@logout-button');
 
     $this->assertGuest();
 

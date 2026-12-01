@@ -19,7 +19,7 @@ it('shows all songs', function () {
         'duration' => 180,
     ]);
 
-    visit('/songs')
+    visit('/foryou')
         ->assertSee('Song Title');
 });
 

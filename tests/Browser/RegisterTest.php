@@ -6,7 +6,7 @@ it('registers a user', function () {
         ->fill('email', 'johntitor@gmail.com')
         ->fill('password', 'jtitor123')
         ->click('@register-button')
-        ->assertPathIs('/songs');
+        ->assertPathIs('/genres/favorite');
 
     $this->assertAuthenticated();
 
