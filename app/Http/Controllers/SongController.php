@@ -163,6 +163,7 @@ class SongController extends Controller
         }
 
         $recommendedSongs = $songs
+            ->shuffle()
             ->sortByDesc(fn (Song $song) => $scores[$song->id] ?? 0)
             ->values();
 

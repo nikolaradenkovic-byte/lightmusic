@@ -9,28 +9,30 @@
 <x-layout>
     <div class="py-8 max-w-4xl mx-auto">
         <div class="flex justify-between items-center">
-            <a href="{{ route('playlist.index') }}" wire:navigate class="flex items-center gap-x-2 text-sm font-medium">
+            <a href="{{ url()->previous() !== url()->current() ? url()->previous() : route('song.recommend') }}" wire:navigate class="flex items-center gap-x-2 text-sm font-medium">
                 <x-icons.arrow-back />
                 Back to Playlists</a>
             <div class="gap-x-3 flex items-center text-sm font-medium">
-                <button
-                    x-data
-                    class="btn btn-outlined flex items-center gap-x-2"
-                    data-test="edit-playlist-button"
-                    @click="$dispatch('open-modal', 'edit-playlist')">
-                    <x-icons.external />
+                @can('update', $playlist)
+                    <button
+                        x-data
+                        class="btn btn-outlined flex items-center gap-x-2"
+                        data-test="edit-playlist-button"
+                        @click="$dispatch('open-modal', 'edit-playlist')">
+                        <x-icons.external />
 
-                    Edit Playlist
-                </button>
-                <button
-                    x-data
-                    class="btn btn-outlined flex items-center gap-x-2"
-                    data-test="edit-playlist-button"
-                    @click="$dispatch('open-modal', 'playlist-users')">
-                    <x-icons.external />
+                        Edit Playlist
+                    </button>
+                    <button
+                        x-data
+                        class="btn btn-outlined flex items-center gap-x-2"
+                        data-test="edit-playlist-button"
+                        @click="$dispatch('open-modal', 'playlist-users')">
+                        <x-icons.external />
 
-                    Users
-                </button>
+                        Users
+                    </button>
+                @endcan
                 @if ($playlistTracks->isNotEmpty())
                     <button
                         type="button"
@@ -41,14 +43,16 @@
                         Play Playlist
                     </button>
                 @endif
-                <div>
-                    <form method="POST" action="{{ route('playlist.destroy', $playlist) }}">
-                        @csrf
-                        @method('DELETE')
+                @can('update', $playlist)
+                    <div>
+                        <form method="POST" action="{{ route('playlist.destroy', $playlist) }}">
+                            @csrf
+                            @method('DELETE')
 
-                        <button class="btn btn-outlined text-red-500">Delete</button>
-                    </form>
-                </div>
+                            <button class="btn btn-outlined text-red-500">Delete</button>
+                        </form>
+                    </div>
+                @endcan
             </div>
         </div>
         <div class="mt-8 space-y-6">
@@ -91,33 +95,35 @@
                                 <button class="btn ml-5" @click="$dispatch('play-song', { src: @js(route('song.stream', $song)), title: @js($song->title), id: @js($song->id)});">Play</button>
                             </div>
                         </div>
-                        <div class="mt-4 flex items-center justify-between">
-                            <div class="flex items-center gap-1">
-                                @if (! $loop->first)
-                                    <form action="{{ route('playlist.song.reorder', [$playlist, $song]) }}" method="POST">
-                                        @csrf
-                                        @method('PATCH')
-                                        <input type="hidden" name="direction" value="up">
-                                        <button type="submit" class="btn btn-outlined">↑</button>
-                                    </form>
-                                @endif
+                        @can('update', $playlist)
+                            <div class="mt-4 flex items-center justify-between">
+                                <div class="flex items-center gap-1">
+                                    @if (! $loop->first)
+                                        <form action="{{ route('playlist.song.reorder', [$playlist, $song]) }}" method="POST">
+                                            @csrf
+                                            @method('PATCH')
+                                            <input type="hidden" name="direction" value="up">
+                                            <button type="submit" class="btn btn-outlined">↑</button>
+                                        </form>
+                                    @endif
 
-                                @if (! $loop->last)
-                                    <form action="{{ route('playlist.song.reorder', [$playlist, $song]) }}" method="POST">
-                                        @csrf
-                                        @method('PATCH')
-                                        <input type="hidden" name="direction" value="down">
-                                        <button type="submit" class="btn btn-outlined">↓</button>
-                                    </form>
-                                @endif
+                                    @if (! $loop->last)
+                                        <form action="{{ route('playlist.song.reorder', [$playlist, $song]) }}" method="POST">
+                                            @csrf
+                                            @method('PATCH')
+                                            <input type="hidden" name="direction" value="down">
+                                            <button type="submit" class="btn btn-outlined">↓</button>
+                                        </form>
+                                    @endif
+                                </div>
+
+                                <form action="{{ route('playlist.song.destroy', [$playlist, $song]) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-outlined text-red-500">Remove</button>
+                                </form>
                             </div>
-
-                            <form action="{{ route('playlist.song.destroy', [$playlist, $song]) }}" method="POST">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-outlined text-red-500">Remove</button>
-                            </form>
-                        </div>
+                        @endcan
                     </x-card>
                 @empty
                     <x-card>
