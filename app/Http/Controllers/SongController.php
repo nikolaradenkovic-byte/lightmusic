@@ -23,6 +23,13 @@ class SongController extends Controller
 
         $songs = $user
             ->songs()
+            ->select([
+            'songs.id',
+            'songs.title',
+            'songs.duration',
+            'songs.is_active',
+            'songs.created_at',
+            ])
             ->when(in_array($request->is_active, ['true', 'false']), fn ($query) => $query->where('is_active', $request->is_active))
             ->latest()
             ->get();
@@ -137,7 +144,13 @@ class SongController extends Controller
         $liked = $user->favorites()->pluck('songs.id')->all();
         $history = $user->history()->pluck('songs.id')->all();
 
-        $songs = Song::where('is_active', true)->with('genres:id,name')->get();
+        $songs = Song::select([
+            'id',
+            'title',
+            'duration',
+            'is_active',
+            'created_at',
+        ])->where('is_active', true)->with('genres:id,name')->get();
 
         $scores = [];
 
