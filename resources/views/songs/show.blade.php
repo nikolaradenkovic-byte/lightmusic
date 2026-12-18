@@ -40,7 +40,7 @@
                 <x-song.status-label :active="$song->is_active">{{ $song->is_active ? 'Public' : 'Private' }}</x-song.status-label>
                 @if($song->genres->count())
                     @foreach ($song->genres as $genre)
-                        <a href="{{ route('genre.songs', $genre) }}">
+                        <a href="{{ route('genre.songs', $genre) }}" wire:navigate>
                             <x-song.status-label genre="1">{{ $genre->name }}</x-song.status-label>
                         </a>
                     @endforeach
